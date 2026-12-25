@@ -1,9 +1,9 @@
 ---
 title: 言包工程工具
-description: 使用言包 0.6.1 与言序 1.2.1 创建项目、管理依赖、批量执行工作区任务并执行结构化安全审计。
+description: 使用言包 0.7.0 与言序 1.2.1 创建项目、管理依赖、批量执行工作区任务并执行结构化安全审计。
 ---
 
-言包（`yanbao`）是言序的官方工程与包管理工具，命令层完全由言序源码编写；仓库没有 Cargo 工程或 Rust 业务代码。当前稳定版为 0.6.1，普通命令要求言序 1.1.17 或更高版本；完整安全审计需要核心提供十二项 Schema 1 能力，推荐稳定组合使用言序 1.2.1。它负责项目初始化、依赖、测试、YXB、Standalone、Bundle、缓存、诊断和打包，但不复制第二套 TOML、SemVer、依赖解析、锁图、YXB 或 Bundle 实现。
+言包（`yanbao`）是言序的官方工程与包管理工具，命令层完全由言序源码编写；仓库没有 Cargo 工程或 Rust 业务代码。当前稳定版为 0.7.0，普通命令要求言序 1.1.17 或更高版本；完整安全审计需要核心提供十二项 Schema 1 能力，推荐稳定组合使用言序 1.2.1。它负责项目初始化、依赖、测试、YXB、Standalone、Bundle、缓存、诊断和打包，但不复制第二套 TOML、SemVer、依赖解析、锁图、YXB 或 Bundle 实现。
 
 ## 最常用的包命令
 
@@ -32,7 +32,7 @@ Windows 使用 PowerShell 安装器：
 irm https://get.yanxu.dev/yanbao/windows | iex
 ```
 
-安装器校验下载制品和版本，然后使用系统言序执行言包。可用`YANXU_BIN=/绝对路径/yanxu`指定运行时，也可用`YANBAO_VERSION=0.6.1`固定安装；言包不会复制或覆盖言序，也不需要 Rust 版言包。
+安装器校验下载制品和版本，然后使用系统言序执行言包。可用`YANXU_BIN=/绝对路径/yanxu`指定运行时，也可用`YANBAO_VERSION=0.7.0`固定安装；言包不会复制或覆盖言序，也不需要 Rust 版言包。
 
 ## 创建项目
 
@@ -83,19 +83,23 @@ yanbao test --timeout 900000
 
 结构化结果使用 Draft 2020-12 Schema 1，统一包含命令、成功状态、退出码、项目根、阶段、诊断、变更、制品和耗时。失败仍保持非零进程状态。`--timeout`、`--超时`或`YANBAO_TIMEOUT`接受 1..=86,400,000 毫秒，命令行值优先；默认值按元数据、检查、解析、测试、打包、构建和运行分别设置。
 
-## 大型工作区与批处理（0.7.0 / `main` 已合入）
+## 大型工作区、波次调度与本地注册表闭环（0.7.0 / M3）
 
-`yanbao` 的 `main` 分支已将工作区批处理扩展至全部 12 个工作区命令（`install`、`update`、`check`、`test`、`build`、`bundle`、`clean`、`doctor`、`outdated`、`pack`、`vendor`、`audit`）：
+言包 `0.7.0` 已正式发布 12 个工作区命令（`install`、`update`、`check`、`test`、`build`、`bundle`、`clean`、`doctor`、`outdated`、`pack`、`vendor`、`audit`）的批处理、成员过滤与元数据缓存，且 `main` 主线已进一步完成 M3 收尾（受控并发波次调度与本地/测试注册表 `publish`/`yank`）：
 
 ```sh
-yanbao check --workspace --keep-going --message-format json-lines
+yanbao check --workspace --keep-going -j 4 --message-format json-lines
 yanbao pack --workspace --member alpha --成员 members/beta
 yanbao audit --workspace --继续执行
+yanbao publish --registry ./local-registry --dry-run
+yanbao yank demo-lib --version 1.0.0 --registry ./local-registry --reason '安全回撤'
 ```
 
 - **成员过滤**：通过可重复的 `--member <名称或路径>`（中文别名 `--成员`）精确筛选成员并按工作区顺序自动去重；未命中报 `WORKSPACE_MEMBER_NOT_FOUND`，未配合 `--workspace` 或与 `-o` 冲突时以 `CLI004` 拒绝。
 - **容错续跑与逐项进度**：默认失败即停；传入 `--keep-going`（`--继续执行`）后，单个成员失败会输出 `WORKSPACE_PROJECT_FAILED` 诊断并继续处理其余成员，在 `json-lines` 中实时输出每个成员的 `project`（`started` / `passed` / `failed`）事件及最终 `workspace_summary`。
-- **元数据缓存与百项目验证**：单次工作区命令在进程内只执行一次 `workspace` 协议查询并预热全部成员 `inspect` 元数据，CI 已纳入 105 成员大型工作区压力回归与 `pack → 本地索引 → add → vendor → offline → 审计` 闭环测试。
+- **受控并发与拓扑波次（`main` M3 收尾）**：接受 `-j`/`--jobs`/`--并发 <1..64>` 与 `YANBAO_JOBS`，按内部 `path` 依赖图规划确定性拓扑波次（`project.wave`、`workspace_summary.jobs`/`effective_jobs`/`waves`），保持跨运行输出完全可复现。
+- **本地/测试注册表发布与撤回（`main` M3 收尾）**：`publish`（`发布`/`发`）与 `yank`（`撤回`/`撤`，支持 `--undo`/`--dry-run`）面向本地目录与 `file://` 注册表复用核心 `pack` 归档与校验和，防覆盖既有版本（`PUBLISH_VERSION_EXISTS`），并明确拒绝未经安全评审的远程公开注册表写入（`PUBLISH_REGISTRY_UNSUPPORTED`）。
+- **元数据缓存与百项目验证**：单次工作区命令在进程内只执行一次 `workspace` 协议查询并预热全部成员 `inspect` 元数据，CI 已纳入 105 成员大型工作区压力回归与 `publish → add --registry → vendor → install --offline → yank → audit` 闭环测试。
 
 ## 安全审计
 
@@ -108,7 +112,7 @@ yanbao audit --message-format json
 
 默认拒绝`critical`与`high`发现；可选门禁为`critical|high|medium|low|info|none`。精确抑制必须同时记录诊断代码、UTC 到期日和原因；到期项不会继续掩盖发现，并额外报告`AUDIT_SUPPRESSION_EXPIRED`。`--deny-warnings`兼容等价于 medium 门禁；`audit --json`是 JSON 输出简写，不能与`--message-format`同时使用。
 
-言包会在审计前验证工程协议握手，并在响应后复验回显。核心必须完整声明锁定 SHA-256、来源传输、精确 Git 修订、SPDX 许可证、撤回、漏洞、重复版本、目标及原生 ABI/目标/摘要/来源证明十二项检查；缺失、不完整或不一致都以`AUDIT_CAPABILITY_MISSING`失败关闭。0.6.1 还会校验发现对象的代码、严重度、包名、消息和可选源码位置，畸形对象以`AUDIT_SCHEMA`拒绝。
+言包会在审计前验证工程协议握手，并在响应后复验回显。核心必须完整声明锁定 SHA-256、来源传输、精确 Git 修订、SPDX 许可证、撤回、漏洞、重复版本、目标及原生 ABI/目标/摘要/来源证明十二项检查；缺失、不完整或不一致都以`AUDIT_CAPABILITY_MISSING`失败关闭。自 0.6.1 起（含 0.7.0）还会校验发现对象的代码、严重度、包名、消息和可选源码位置，畸形对象以`AUDIT_SCHEMA`拒绝。
 
 ## 开发、构建和分发
 
@@ -131,8 +135,8 @@ yanbao audit
 
 言包通过`yanxu package protocol`的版本化 JSON 协议调用核心`yanxu-package`。启动时会协商清单 2、锁 2、YXB 1、工程协议 1、原生 ABI v1/v2 和 Bundle 操作；核心不兼容时会明确要求先升级言序。
 
-路径、Git 和索引包只有通过锁定与内容校验、并发布为核心 1.1.20+（当前推荐 1.2.1）的不可变 generation 后才可参与模块加载。依赖权限不会传给应用，GUI 也不会自动授予文件或网络；第三方包不能自动执行构建脚本。原生后端必须来自锁定目标且通过摘要门禁，运行时不下载。官方生态 18 个仓库在采用 `1.2.1` 多文件面向对象与扁平重导出结构后，继续完全复用格式 2 清单、锁文件与上述安全边界。
+路径、Git 和索引包只有通过锁定与内容校验、并发布为核心 1.1.20+（当前推荐 1.2.1）的不可变 generation 后才可参与模块加载。依赖权限不会传给应用，GUI 也不会自动授予文件或网络；第三方包不能自动执行构建脚本。原生后端必须来自锁定目标且通过摘要门禁，运行时不下载。官方生态 17 个独立库已发布 `1.1.0` 正式版，与言包 `0.7.0` 共同采用多文件面向对象架构并继续完全复用格式 2 清单、锁文件与上述安全边界。
 
-言包 0.6.1 的六目标 Release 分别提供确定性 CycloneDX 1.5 SBOM、构建元数据与依赖锁，并用构建来源和 SBOM 证明绑定源码、正式言序编译器标签提交、目标和制品摘要。安装冒烟只消费先验验签后的本地只读快照，并在启动子进程前移除下载凭据。言包 Release、标签和 CI 与核心运行时分别管理，不能以核心 Release 替代言包自身验收。
+言包 0.7.0 的六目标 Release 分别提供确定性 CycloneDX 1.5 SBOM、构建元数据与依赖锁，并用构建来源和 SBOM 证明绑定源码、正式言序编译器标签提交、目标和制品摘要。安装冒烟只消费先验验签后的本地只读快照，并在启动子进程前移除下载凭据。言包 Release、标签和 CI 与核心运行时分别管理，不能以核心 Release 替代言包自身验收。
 
 源码、问题与贡献说明见[YanXuLang/yanbao](https://github.com/YanXuLang/yanbao)。

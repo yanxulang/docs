@@ -113,9 +113,10 @@ assert.match(read('content/docs/reference/migrations/1.2.0.mdx'), /YXE1xx–7xx/
 assert.match(read('content/docs/reference/migrations/1.2.1.mdx'), /引「路径」取/);
 const packageManager = read('content/docs/tooling/package-manager.mdx');
 for (const requirement of [
-  '0.6.1', '言序 1.2.1', 'CLI001..CLI010', 'TXN001..TXN005',
+  '0.7.0', '言序 1.2.1', 'CLI001..CLI010', 'TXN001..TXN005',
   '--message-format', 'AUDIT_CAPABILITY_MISSING', 'CycloneDX 1.5',
   '--keep-going', '--member', 'WORKSPACE_MEMBER_NOT_FOUND',
+  '-j', 'publish', 'yank',
 ]) {
   assert.ok(packageManager.includes(requirement), `言包文档缺少 ${requirement}`);
 }
@@ -136,7 +137,7 @@ assert.match(desktopLock, /minimum_yanxu = ">=1\.1\.9"/);
 assert.match(desktopLock, /\[package\.native\][\s\S]*?abi = 2/);
 const desktopCompatibility = read('content/docs/ecosystem/desktop/compatibility.mdx');
 for (const requirement of [
-  '1.1.9', '1.2.1', '0.6.1', '1.0.0', '1.0.2', '1.1.2',
+  '1.1.9', '1.2.1', '0.7.0', '1.0.0', '1.1.0', '1.0.2', '1.1.2',
   '平台 1.7', '事件 1.3', '无障碍 1.0', '绘制 1.1', '70 个稳定错误码',
 ]) {
   assert.ok(desktopCompatibility.includes(requirement), `桌面兼容矩阵缺少 ${requirement}`);
