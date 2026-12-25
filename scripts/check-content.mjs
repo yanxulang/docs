@@ -90,13 +90,13 @@ const layout = read('lib/layout.shared.tsx');
 assert.ok(!/图形|GUI|桌面|言窗|言界/i.test(layout), '顶栏不得包含桌面界面入口');
 
 const packageJson = JSON.parse(read('package.json'));
-assert.equal(packageJson.version, '1.1.20');
+assert.equal(packageJson.version, '1.2.0');
 assert.match(read('content/docs/standard-library/index.mdx'), /25 个标准模块/);
 assert.match(read('app/layout.tsx'), /metadataBase:\s*new URL\('https:\/\/docs\.yanxu\.dev\/'\)/);
 
 const docsCi = read('.github/workflows/ci.yml');
-assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v1\.1\.20/, '语言示例 CI 未固定言序 1.1.20');
-assert.match(docsCi, /yanxu: \['1\.1\.9', '1\.1\.20'\]/, '言界示例 CI 未覆盖最低与当前工具链');
+assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v1\.2\.0/, '语言示例 CI 未固定言序 1.2.0');
+assert.match(docsCi, /yanxu: \['1\.1\.9', '1\.2\.0'\]/, '言界示例 CI 未覆盖最低与当前工具链');
 assert.match(docsCi, /ref: v\$\{\{ matrix\.yanxu \}\}/, '言界示例 CI 未按矩阵固定工具链标签');
 assert.match(read('content/docs/language/binary-data.mdx'), /单值硬上限为 16 MiB/);
 assert.match(read('content/docs/reference/project-format.mdx'), /\| 字节码块 \| 2 \| 2 \|/);
@@ -106,11 +106,14 @@ const migrationMeta = JSON.parse(read('content/docs/reference/migrations/meta.js
 for (let patch = 6; patch <= 20; patch += 1) {
   assert.ok(migrationMeta.pages.includes(`1.1.${patch}`), `迁移导航缺少 1.1.${patch}`);
 }
+assert.ok(migrationMeta.pages.includes('1.2.0'), '迁移导航缺少 1.2.0');
 assert.match(read('content/docs/reference/migrations/1.1.20.mdx'), /1\.1\.17 用户应直接升级到 1\.1\.20/);
+assert.match(read('content/docs/reference/migrations/1.2.0.mdx'), /YXE1xx–7xx/);
 const packageManager = read('content/docs/tooling/package-manager.mdx');
 for (const requirement of [
-  '0.6.1', '言序 1.1.20', 'CLI001..CLI010', 'TXN001..TXN005',
+  '0.6.1', '言序 1.2.0', 'CLI001..CLI010', 'TXN001..TXN005',
   '--message-format', 'AUDIT_CAPABILITY_MISSING', 'CycloneDX 1.5',
+  '--keep-going', '--member', 'WORKSPACE_MEMBER_NOT_FOUND',
 ]) {
   assert.ok(packageManager.includes(requirement), `言包文档缺少 ${requirement}`);
 }
@@ -131,7 +134,7 @@ assert.match(desktopLock, /minimum_yanxu = ">=1\.1\.9"/);
 assert.match(desktopLock, /\[package\.native\][\s\S]*?abi = 2/);
 const desktopCompatibility = read('content/docs/ecosystem/desktop/compatibility.mdx');
 for (const requirement of [
-  '1.1.9', '1.1.20', '0.6.1', '1.0.0', '1.1.2',
+  '1.1.9', '1.2.0', '0.6.1', '1.0.0', '1.0.2', '1.1.2',
   '平台 1.7', '事件 1.3', '无障碍 1.0', '绘制 1.1', '70 个稳定错误码',
 ]) {
   assert.ok(desktopCompatibility.includes(requirement), `桌面兼容矩阵缺少 ${requirement}`);
@@ -185,9 +188,9 @@ const stableLibraries = [
   ['yanxu-orm', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/orm.mdx', '/ecosystem/libraries/orm/'],
   ['yanxu-html', '1.0.0', '1.1.12', 'content/docs/ecosystem/web/html.mdx', '/ecosystem/web/html/'],
   ['yanxu-markdown', '1.0.1', '1.1.12', 'content/docs/ecosystem/libraries/markdown.mdx', '/ecosystem/libraries/markdown/'],
-  ['yanxu-web', '1.0.0', '1.1.12', 'content/docs/ecosystem/web/framework.mdx', '/ecosystem/web/framework/'],
+  ['yanxu-web', '1.0.1', '1.1.12', 'content/docs/ecosystem/web/framework.mdx', '/ecosystem/web/framework/'],
   ['yanxu-test', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/test.mdx', '/ecosystem/libraries/test/'],
-  ['yanxu-gui', '1.0.0', '1.1.12', 'content/docs/ecosystem/desktop/gui.mdx', '/ecosystem/desktop/gui/'],
+  ['yanxu-gui', '1.0.2', '1.1.12', 'content/docs/ecosystem/desktop/gui.mdx', '/ecosystem/desktop/gui/'],
 ];
 
 const libraryCatalog = read('content/docs/ecosystem/libraries/index.mdx');
