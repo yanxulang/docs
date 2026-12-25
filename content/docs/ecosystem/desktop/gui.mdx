@@ -1,15 +1,15 @@
 ---
 title: 言窗 1.0
-description: 使用 yanxu-gui 1.0 构建具备窗口、布局、控件、事件、画布和原生 Bundle 的跨平台应用。
+description: 使用 yanxu-gui 1.0.2 构建具备窗口、布局、控件、事件、画布和原生 Bundle 的跨平台应用。
 ---
 
-言窗（`yanxu-gui`）1.0.0 是稳定桌面 GUI 包。中文对象 API 通过原生 ABI v2 封装
+言窗（`yanxu-gui`）1.0.2 是稳定桌面 GUI 包（已在官方 `https://get.yanxu.dev/packages/v1` 索引上线）。中文对象 API 通过原生 ABI v2 封装
 eframe/egui 与 winit，支持 Windows、macOS、Linux Wayland/X11 的 x86-64 和 ARM64；
 应用无需编写 Rust，也不会接触原生指针或框架类型。
 
 ## 创建项目
 
-需要言序 1.1.12 和支持 GUI 模板的言包：
+需要言序 1.1.12（推荐 1.2.0）和支持 GUI 模板的言包：
 
 ```sh
 yanbao new 我的窗口 --gui
@@ -17,8 +17,8 @@ yanbao run --manifest-path 我的窗口
 ```
 
 言窗的 Git 标签保存源码和清单模板；六目标生成清单及原生库位于
-[1.0.0 Release](https://github.com/yanxulang/yanxu-gui/releases/tag/v1.0.0) 的
-`yanxu-gui-six-targets.tar.gz`。进行离线或审计构建时，应展开该官方归档并通过
+[1.0.2 Release](https://github.com/yanxulang/yanxu-gui/releases/tag/v1.0.2) 的
+`yanxu-gui-1.0.2-package.tar.gz`（官方注册表消费归档）与 `yanxu-gui-six-targets.tar.gz`。`yanbao new --gui` 会直接从官方 `https://get.yanxu.dev/packages/v1` 索引解析并校验 `1.0.2`；进行离线或审计构建时，也可展开官方归档并通过
 `--gui-path`提供完整包，不要把只有模板的 Git 标签误当成可执行六目标包：
 
 ```sh
@@ -106,8 +106,9 @@ Bundle 包含 standalone 运行时、YXB、当前目标原生库、资源、许�
 输出`.app`，Windows 输出 GUI 应用目录，Linux 输出 AppDir。项目签名、公证或商店上传
 在最后一次未签名摘要验证之后进行。
 
-官方 1.0.0 Release 归档为 28,404,376 字节，SHA-256：
-`2fddeb3db155f6811ea5a0aab2d7dbd567a62ab44da38db2a6b08cf43e32f3e4`。六个制品均验证
+官方 1.0.2 Release 注册表包归档（`yanxu-gui-1.0.2-package.tar.gz`）为 28,404,309 字节，SHA-256：
+`666088f3dada873a844a5d62bbdc584f6a6832fa9e51b1b2e9745eab6cbccf95`；六目标归档（`yanxu-gui-six-targets.tar.gz`）为 28,406,863 字节，SHA-256：
+`6f9c46b3f58f9bb0c779be08e96def78b68598226bb991ef67c5123568478124`。六个制品均验证
 ABI v2 导出、架构、大小和摘要；macOS 制品是临时签名，不是 Developer ID 签名。
 
 ## 已知限制
