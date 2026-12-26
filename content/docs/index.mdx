@@ -1,91 +1,77 @@
 ---
 title: 言序文档
-description: 从第一行现代中文程序，到多文件面向对象、字节码 VM、言包 0.8.0 与 24 库官方注册表的完整文档。
+description: 语法、标准库、言包工具链与 24 个官方生态库的权威手册。
 ---
 
 <DocHero />
 
 <BaselineStrip />
 
-## 快速上手
+## 极速安装
 
 <InstallDeck />
 
-<Callout type="info" title="当前稳定基线与文档边界">
-  本站对应 **言序核心 1.2.1**、**言包 0.8.0**、**VS Code 扩展 1.6.0** 与 **言据 1.2.0**；全部 **24 个官方生态库**已上架 [`get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/) 只读包注册表（其中 17 个多文件面向对象重构库已发布 `1.1.0` 正式版）。1.1.18 与 1.1.19 未形成稳定 Release；从 1.1.17 应直接升级到 1.1.20 或 1.2.1。
-</Callout>
-
-## 核心学习路径
+## 章节目录
 
 <TrackGrid>
   <TrackCard
     index="01"
     title="开始使用"
-    tag="5 分钟上手"
-    description="安装言序 1.2.1 与言包 0.8.0，配置 VS Code 扩展 1.6.0，运行第一份程序并建立日常反馈循环。"
+    tag="5 分钟"
+    description="安装核心与言包，配好编辑器，跑通第一份程序。"
     href="/getting-started/"
   />
   <TrackCard
     index="02"
     title="学习语言"
-    tag="语法与类型"
-    description="系统掌握渐进类型、联合/可空收窄、面向对象继承、多文件扁平导入与门面重导出（[公] 引…取…）、结构化错误与协作任务。"
+    tag="语法 · 类型"
+    description="渐进类型、类继承、多文件门面（公 引…取…）与并候。"
     href="/language/"
   />
   <TrackCard
     index="03"
     title="项目工程"
-    tag="清单与沙箱"
-    description="理解格式 2 清单、完整确定性锁图、15 项默认拒绝权限边界、资源打包与可离线复现的发布流程。"
+    tag="清单 · 沙箱"
+    description="格式 2 清单、确定性锁图与 15 项默认拒绝权限边界。"
     href="/projects/"
   />
   <TrackCard
     index="04"
     title="工具链"
     tag="言包 · LSP · DAP"
-    description="使用言包 0.8.0（--official 注册表直连、-j 波次工作区、12 项审计）、VS Code 1.6.0、VM 调试与 YXB 应用构建。"
+    description="言包 0.8.0 直装、工作区波次并发与 VS Code VM 调试。"
     href="/tooling/"
   />
-</TrackGrid>
-
-## 查阅与进阶
-
-<TrackGrid>
   <TrackCard
     index="05"
     title="标准库"
-    tag="25 个核心模块"
-    description="查询文字、字节、容器、文件、网络、套接字、JSON、哈希、正则、日期、进程与测试模块及其平台与权限边界。"
+    tag="25 模块"
+    description="文字、字节、文件、网络、JSON、正则、进程与测试。"
     href="/standard-library/"
   />
   <TrackCard
     index="06"
-    title="官方生态与 24 库"
-    tag="get.yanxu.dev"
-    description="浏览言据、Web 与网络、数据库驱动与 ORM、校验/测试/日志等 24 个官方独立包，一行命令校验直装。"
+    title="官方生态"
+    tag="24 官方包"
+    description="言据、Web 与网络、三大数据库驱动、ORM 与工程基础库。"
     href="/ecosystem/"
   />
   <TrackCard
     index="07"
     title="实践指南"
-    tag="真实工程"
-    description="组合配置管理、Web 服务、Rust/C/WASI 宿主嵌入与完整参考项目交付生产应用。"
+    tag="真实项目"
+    description="Web 服务、配置管理与 Rust / C / WASI 宿主嵌入。"
     href="/guides/"
   />
   <TrackCard
     index="08"
     title="参考手册"
-    tag="规范与迁移"
-    description="速查简化文法、CLI 参数、YXE/YXW 诊断码、公共格式版本、兼容政策与 1.1.6–1.2.1 迁移指南。"
+    tag="规范 · 迁移"
+    description="文法、CLI 参数、YXE 诊断码与 1.1.6–1.2.1 迁移记录。"
     href="/reference/"
   />
 </TrackGrid>
 
-## 建议阅读顺序
-
-1. 完成[安装](/getting-started/installation/)、[配置编辑器](/getting-started/editor/)与[第一份程序](/getting-started/first-program/)。
-2. 创建[第一个项目](/getting-started/first-project/)并建立[日常工作流](/getting-started/daily-workflow/)。
-3. 沿[语言指南](/language/)掌握类型、多文件面向对象门面与错误模型，随后按需查阅[标准库](/standard-library/)与[项目工程](/projects/)。
-4. 若你计划参与语言内核实现或提交提案，再进入[设计与贡献](/design/)了解架构与长期路线图。
-
-正式六平台发行归档见[官网下载中心](https://yanxu.dev/download/)，全部 24 个官方生态包见[官方只读包注册表](https://get.yanxu.dev/packages/)，语言核心源码见 [YanXuLang/yanxu](https://github.com/YanXuLang/yanxu)。
+<div className="yx-baseline-note">
+  当前基线：<strong>言序 1.2.1</strong> · <strong>言包 0.8.0</strong> · <strong>VS Code 1.6.0</strong> · <strong>24 个官方只读包</strong>（[get.yanxu.dev/packages/](https://get.yanxu.dev/packages/)）。1.1.18 与 1.1.19 未发正式版，1.1.17 用户请直接升至 1.1.20 或 1.2.1；[六平台归档下载](https://yanxu.dev/download/) · [源码仓库](https://github.com/YanXuLang/yanxu) · [设计与路线图](/design/)。
+</div>
