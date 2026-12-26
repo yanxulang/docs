@@ -1,60 +1,61 @@
 ---
 title: 第三方库
-description: 浏览 yanxulang 组织 21 个稳定库，并按版本、依赖、权限和运行边界选择组件。
+description: 浏览 yanxulang 组织维护的官方稳定库目录，使用 get.yanxu.dev 官方只读注册表一行直装。
 ---
 
-`yanxulang`组织维护 21 个独立稳定库。每个库都有自己的清单、版本、测试、CI、附注标签
-和 GitHub Release；应用通过`言序.lock`固定提交、来源和内容校验，而不是跟随可变分支。
+`yanxulang`组织维护 21 个独立稳定库（连同 `yanxu-platform`、`yanxu-ui`、`yanxu-yanmai` 共计 **24 个官方生态包**已全部上架 [`https://get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/) 只读包注册表）。每个库都有自己的清单、版本、测试、CI、附注标签和 GitHub Release；应用通过`言序.lock`固定提交、来源和内容校验，而不是跟随可变分支。
+
+<Callout type="info" title="官方只读包注册表与 1.1.0 多文件面向对象版">
+  使用 **言包 0.8.0** 可通过 `yanbao add <包名> --official` 直接从 `https://get.yanxu.dev/packages/v1` 校验 SHA-256 安装全部 24 个官方库。下表同时列出了各库的 **1.0 兼容基线**与最新 **1.1.0 多文件面向对象正式版**（面向言序 `1.2.1+`，对外公开 API 保持 100% 兼容）。
+</Callout>
 
 <Cards>
-  <Card title="安装与更新" description="锁定公开稳定标签、审阅依赖图并授予最小权限" href="/ecosystem/libraries/installation/" />
-  <Card title="组合与选型" description="理解 21 个库的真实直接依赖和应用分层" href="/ecosystem/libraries/composition/" />
+  <Card title="安装与更新" description="通过 --official 官方注册表或固定标签安装、审阅依赖图并授予最小权限" href="/ecosystem/libraries/installation/" />
+  <Card title="组合与选型" description="理解各官方库的真实直接依赖与应用分层" href="/ecosystem/libraries/composition/" />
   <Card title="编写第三方库" description="从选题、API、测试和 CI 到标签与 Release 的完整指南" href="/ecosystem/libraries/authoring/" />
   <Card title="数据库栈" description="言库、SQLite、PostgreSQL、MySQL/MariaDB 与言映 ORM" href="/ecosystem/libraries/db/" />
-  <Card title="Web 与网络" description="言讯、言访、言页和言枢稳定 1.0" href="/ecosystem/web/" />
-  <Card title="言窗 GUI" description="六目标 ABI v2 原生制品、生命周期、权限与 Bundle" href="/ecosystem/desktop/gui/" />
+  <Card title="Web 与网络" description="言讯、言访、言页和言枢生态栈" href="/ecosystem/web/" />
+  <Card title="24 库官方注册表 ↗" description="在线浏览与搜索全部 24 个官方包及 SHA-256 索引" href="https://get.yanxu.dev/packages/" />
 </Cards>
 
 ## 稳定库目录
 
-| 仓库 | 包/常用别名 | 版本 | 最低言序 | 文档 | 直接依赖 |
-| --- | --- | ---: | ---: | --- | --- |
-| `yanju` | 言据 | 1.2.0 | 1.1.6 | [数据格式](/ecosystem/yanju/) | 无 |
-| `yanxu-semver` | 言版 | 1.0.0 | 1.1.6 | [语义化版本](/ecosystem/libraries/semver/) | 无 |
-| `yanxu-collections` | 言容 | 1.0.0 | 1.1.6 | [容器与缓存](/ecosystem/libraries/collections/) | 无 |
-| `yanxu-datetime` | 言时 | 1.0.0 | 1.1.6 | [日期时间](/ecosystem/libraries/datetime/) | 无 |
-| `yanxu-validate` | 言验 | 1.0.0 | 1.1.6 | [验证](/ecosystem/libraries/validate/) | 无 |
-| `yanxu-log` | 言录 | 1.0.0 | 1.1.6 | [日志](/ecosystem/libraries/log/) | 言据 |
-| `yanxu-retry` | 言韧 | 1.0.0 | 1.1.6 | [重试与断路器](/ecosystem/libraries/retry/) | 无 |
-| `yanxu-cli` | 言令 | 1.0.0 | 1.1.6 | [命令行](/ecosystem/libraries/cli/) | 无 |
-| `yanxu-http` | `http` | 1.0.0 | 1.1.6 | [HTTP/1.1](/ecosystem/web/http/) | 无 |
-| `yanxu-request` | `request` / 言访 | 1.0.0 | 1.1.11 | [HTTP 客户端](/ecosystem/web/request/) | 言据、言韧、言录 |
-| `yanxu-jwt` | 言签 | 1.0.0 | 1.1.6 | [JWT](/ecosystem/libraries/jwt/) | 无 |
-| `yanxu-db` | 言库 | 1.0.0 | 1.1.11 | [数据库协议](/ecosystem/libraries/db/) | 言据、言录、言时 |
-| `yanxu-sqlite` | 言舟 | 1.0.0 | 1.1.12 | [SQLite](/ecosystem/libraries/sqlite/) | 言库 |
-| `yanxu-postgres` | 言库象城 | 1.0.0 | 1.1.12 | [PostgreSQL](/ecosystem/libraries/postgres/) | 言库 |
-| `yanxu-mysql` | 言库海豚 | 1.0.0 | 1.1.12 | [MySQL/MariaDB](/ecosystem/libraries/mysql/) | 言库 |
-| `yanxu-orm` | 言映 | 1.0.0 | 1.1.12 | [ORM](/ecosystem/libraries/orm/) | 言据、言库、言验、言令 |
-| `yanxu-html` | 言页 | 1.0.0 | 1.1.12 | [安全 HTML](/ecosystem/web/html/) | 无 |
-| `yanxu-markdown` | 言章 | 1.0.1 | 1.1.12 | [Markdown](/ecosystem/libraries/markdown/) | 言页 |
-| `yanxu-web` | `web` / 言枢 | 1.0.1 | 1.1.12 | [Web 框架](/ecosystem/web/framework/) | 言据、言页、言讯、言访 |
-| `yanxu-test` | 言试 | 1.0.0 | 1.1.12 | [测试工具](/ecosystem/libraries/test/) | 言时、言据、言访、言库 |
-| `yanxu-gui` | 言窗 | 1.0.2 | 1.1.12 | [桌面 GUI](/ecosystem/desktop/gui/) | 无包依赖；ABI v2 原生制品 |
+| 仓库 | 包名（注册表名） | 1.0 基线 | 最低言序 | 最新正式版 | 文档 | 直接依赖 |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| `yanju` | 言据 | 1.2.0 | 1.1.6 | `1.2.0` | [数据格式](/ecosystem/yanju/) | 无 |
+| `yanxu-semver` | 言版 | 1.0.0 | 1.1.6 | `1.0.0` | [语义化版本](/ecosystem/libraries/semver/) | 无 |
+| `yanxu-collections` | 言容 | 1.0.0 | 1.1.6 | `1.1.0` | [容器与缓存](/ecosystem/libraries/collections/) | 无 |
+| `yanxu-datetime` | 言时 | 1.0.0 | 1.1.6 | `1.1.0` | [日期时间](/ecosystem/libraries/datetime/) | 无 |
+| `yanxu-validate` | 言验 | 1.0.0 | 1.1.6 | `1.1.0` | [验证](/ecosystem/libraries/validate/) | 无 |
+| `yanxu-log` | 言录 | 1.0.0 | 1.1.6 | `1.1.0` | [日志](/ecosystem/libraries/log/) | 言据 |
+| `yanxu-retry` | 言韧 | 1.0.0 | 1.1.6 | `1.0.0` | [重试与断路器](/ecosystem/libraries/retry/) | 无 |
+| `yanxu-cli` | 言令 | 1.0.0 | 1.1.6 | `1.1.0` | [命令行](/ecosystem/libraries/cli/) | 无 |
+| `yanxu-http` | `yanxu-http` | 1.0.0 | 1.1.6 | `1.1.0` | [HTTP/1.1](/ecosystem/web/http/) | 无 |
+| `yanxu-request` | 言访 | 1.0.0 | 1.1.11 | `1.1.0` | [HTTP 客户端](/ecosystem/web/request/) | 言据、言韧、言录 |
+| `yanxu-jwt` | 言签 | 1.0.0 | 1.1.6 | `1.0.0` | [JWT](/ecosystem/libraries/jwt/) | 无 |
+| `yanxu-db` | 言库 | 1.0.0 | 1.1.11 | `1.1.0` | [数据库协议](/ecosystem/libraries/db/) | 言据、言录、言时 |
+| `yanxu-sqlite` | 言舟 | 1.0.0 | 1.1.12 | `1.1.0` | [SQLite](/ecosystem/libraries/sqlite/) | 言库（含六目标原生） |
+| `yanxu-postgres` | 言库象城 | 1.0.0 | 1.1.12 | `1.1.0` | [PostgreSQL](/ecosystem/libraries/postgres/) | 言库（含六目标原生） |
+| `yanxu-mysql` | 言库海豚 | 1.0.0 | 1.1.12 | `1.1.0` | [MySQL/MariaDB](/ecosystem/libraries/mysql/) | 言库（含六目标原生） |
+| `yanxu-orm` | 言映 | 1.0.0 | 1.1.12 | `1.1.0` | [ORM](/ecosystem/libraries/orm/) | 言据、言库、言验、言令 |
+| `yanxu-html` | 言页 | 1.0.0 | 1.1.12 | `1.0.0` | [安全 HTML](/ecosystem/web/html/) | 无 |
+| `yanxu-markdown` | 言章 | 1.0.1 | 1.1.12 | `1.1.0` | [Markdown](/ecosystem/libraries/markdown/) | 言页 |
+| `yanxu-web` | `yanxu-web` | 1.0.1 | 1.1.12 | `1.1.0` | [Web 框架](/ecosystem/web/framework/) | 言据、言页、言讯、言访 |
+| `yanxu-test` | 言试 | 1.0.0 | 1.1.12 | `1.1.0` | [测试工具](/ecosystem/libraries/test/) | 言时、言据、言访、言库 |
+| `yanxu-gui` | `yanxu-gui` | 1.0.2 | 1.1.12 | `1.0.2` | [桌面 GUI](/ecosystem/desktop/gui/) | 无包依赖；ABI v2 原生制品 |
+
+> 桌面主力框架 `yanxu-ui`（`1.1.0`）、原生原语库 `yanxu-platform`（`1.0.0`）与 macOS 原生框架 `yanxu-yanmai`（`1.1.0`）同样已收录在 [`get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/) 中，详见[桌面应用概览](/ecosystem/desktop/)。
 
 ## 按任务选择
 
-- 数据和配置：言据负责格式，言验负责可组合验证，言录负责结构化观测。
-- 网络：言访调用上游，言讯处理服务端协议，言枢组织应用，言页/言章生成安全 HTML。
-- 数据库：业务协议依赖言库，应用选择言舟/象城/海豚，模型层再叠加言映。
-- 工具：言令处理命令行，言版处理版本范围，言韧处理重试，言时提供可测试时间。
-- 测试：言试提供断言、Mock、快照、虚拟时钟、HTTP 传输和数据库回滚边界。
-- 桌面：言窗提供六目标原生 GUI，完整包来自公开 Release 制品索引。
+- **数据与配置**：言据负责格式，言验负责可组合验证，言录负责结构化观测。
+- **Web 与网络**：言访调用上游，言讯处理服务端协议，言枢组织应用，言页/言章生成安全 HTML，言签负责 JWT。
+- **数据库栈**：业务协议依赖言库，应用按需选择言舟 / 言库象城 / 言库海豚六目标原生驱动，模型层再叠加言映 ORM。
+- **工程工具**：言令处理命令行，言版处理版本范围，言韧处理重试与断路器，言时提供可测试时间，言容提供缓存与容器。
+- **测试体系**：言试提供断言、Mock、快照、虚拟时钟、HTTP 传输和数据库回滚边界。
 
 ## 稳定工程约定
 
-安装时使用版本范围表达兼容线，同时固定公开标签和锁文件。库清单不能替顶层应用取得
-文件、网络、监听、进程、GUI 或原生权限。程序应判断结构化错误代码，不匹配展示消息。
-每个页面都列出真实权限与已知限制；未实现的异步、流式、TLS、数据库或平台能力不会被
-写成“理论支持”。
+推荐通过官方只读注册表（`yanbao add <包名> --official`）或固定公开标签安装，并始终提交 `言序.lock`。库清单不能替顶层应用取得文件、网络、监听、进程、GUI 或原生权限。程序应判断结构化错误代码，不匹配展示消息。
 
 如果要发布自己的包，从[第三方库编写指南](/ecosystem/libraries/authoring/)开始。

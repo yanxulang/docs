@@ -17,36 +17,37 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
         height: '100%',
         position: 'relative',
         overflow: 'hidden',
-        background: '#f8f4ec',
-        color: '#28231e',
-        padding: '70px 76px',
+        background: '#f6f2e9',
+        color: '#181714',
+        padding: '68px 76px',
         fontFamily: 'sans-serif',
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', width: '72%' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, color: '#a43d30', fontSize: 24, fontWeight: 700 }}>
-          <span style={{ display: 'flex', width: 8, height: 34, background: '#b64632' }} />
-          言序文档 · YANXU
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, color: '#b33629', fontSize: 24, fontWeight: 700 }}>
+          <span style={{ display: 'flex', width: 8, height: 34, background: '#b33629' }} />
+          言序文档 · YANXU 1.2.1
         </div>
-        <div style={{ display: 'flex', marginTop: 54, fontSize: 62, lineHeight: 1.18, fontWeight: 700, letterSpacing: '-0.035em' }}>
+        <div style={{ display: 'flex', marginTop: 50, fontSize: 60, lineHeight: 1.18, fontWeight: 700, letterSpacing: '-0.032em' }}>
           {page.data.title}
         </div>
-        <div style={{ display: 'flex', marginTop: 28, maxWidth: 760, color: '#5e554c', fontSize: 28, lineHeight: 1.5 }}>
+        <div style={{ display: 'flex', marginTop: 26, maxWidth: 760, color: '#5a5850', fontSize: 27, lineHeight: 1.52 }}>
           {page.data.description}
         </div>
-        <div style={{ display: 'flex', marginTop: 'auto', color: '#a43d30', fontSize: 22, fontWeight: 600 }}>
-          docs.yanxu.dev
+        <div style={{ display: 'flex', marginTop: 'auto', alignItems: 'center', gap: 22, fontSize: 21, fontWeight: 600 }}>
+          <span style={{ color: '#b33629' }}>docs.yanxu.dev</span>
+          <span style={{ color: '#255b52' }}>· get.yanxu.dev 24 库官方注册表</span>
         </div>
       </div>
-      <div style={{ display: 'flex', position: 'absolute', top: 88, right: 70, width: 190, height: 1, background: '#b64632' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 88, right: 256, width: 14, height: 14, background: '#b64632' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 175, right: 102, width: 112, height: 112, background: '#2c2925' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 214, right: 214, width: 74, height: 74, background: '#c34b37' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 286, right: 56, width: 1, height: 212, background: '#8d8175' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 376, right: 56, width: 238, height: 1, background: '#8d8175' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 367, right: 286, width: 18, height: 18, border: '3px solid #2c2925' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 455, right: 146, width: 84, height: 84, background: '#d5cec3' }} />
-      <div style={{ display: 'flex', position: 'absolute', top: 508, right: 86, width: 150, height: 1, background: '#b64632' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 86, right: 68, width: 196, height: 1, background: '#b33629' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 80, right: 260, width: 14, height: 14, background: '#b33629' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 172, right: 100, width: 112, height: 112, background: '#181714' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 214, right: 212, width: 74, height: 74, background: '#b33629' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 286, right: 56, width: 1, height: 214, background: '#7f7d74' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 376, right: 56, width: 238, height: 1, background: '#7f7d74' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 367, right: 286, width: 18, height: 18, border: '3px solid #255b52' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 452, right: 146, width: 84, height: 84, background: '#255b52' }} />
+      <div style={{ display: 'flex', position: 'absolute', top: 508, right: 86, width: 150, height: 1, background: '#b33629' }} />
     </div>,
     {
       width: 1200,

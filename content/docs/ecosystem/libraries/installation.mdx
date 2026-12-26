@@ -13,35 +13,51 @@ yanbao 版
 yanbao 诊
 ```
 
-## 添加稳定依赖
+## 从官方只读注册表一键安装（推荐，言包 0.8.0+）
 
-言包短名默认映射到`yanxulang/yanxu-<短名>`。言据仓库名例外，使用组织/仓库写法。
+全部 24 个官方生态库均已上架 `https://get.yanxu.dev/packages/v1` 只读包注册表（支持 ASCII 与中文包名，自动核对 SHA-256 摘要）：
+
+```sh
+# 搭配言序 1.2.1+ 安装最新 1.1.0 多文件面向对象版或对应正式版
+yanbao add yanxu-web --official --version '^1.1'
+yanbao add yanxu-http --official --version '^1.1'
+yanbao add 言访 --official --version '^1.1'
+yanbao add 言据 --official --version '^1.2'
+yanbao add 言库 --official --version '^1.1'
+yanbao add 言映 --official --version '^1.1'
+yanbao add 言舟 --official --version '^1.1'
+yanbao add 言验 --官方 --版本 '^1.1'
+yanbao add 言试 --official --version '^1.1' --dev
+```
+
+## 通过 GitHub 短名添加依赖
+
+如需直接从 GitHub 仓库拉取，言包短名默认映射到`yanxulang/yanxu-<短名>`（言据仓库名使用组织/仓库写法）：
 
 ```sh
 yanbao add yanxulang/yanju --package 言据 --version '^1.2'
 yanbao add semver --package 言版 --version '^1.0'
-yanbao add collections --package 言容 --version '^1.0'
-yanbao add datetime --package 言时 --version '^1.0'
-yanbao add validate --package 言验 --version '^1.0'
-yanbao add log --package 言录 --version '^1.0'
+yanbao add collections --package 言容 --version '^1.1'
+yanbao add datetime --package 言时 --version '^1.1'
+yanbao add validate --package 言验 --version '^1.1'
+yanbao add log --package 言录 --version '^1.1'
 yanbao add retry --package 言韧 --version '^1.0'
-yanbao add cli --package 言令 --version '^1.0'
-yanbao add http --version '^1.0'
-yanbao add request --version '^1.0'
+yanbao add cli --package 言令 --version '^1.1'
+yanbao add http --version '^1.1'
+yanbao add request --version '^1.1'
 yanbao add jwt --package 言签 --version '^1.0'
-yanbao add db --package 言库 --version '^1.0'
-yanbao add sqlite --package 言舟 --version '^1.0'
-yanbao add postgres --package 言库象城 --version '^1.0'
-yanbao add mysql --package 言库海豚 --version '^1.0'
-yanbao add orm --package 言映 --version '^1.0'
+yanbao add db --package 言库 --version '^1.1'
+yanbao add sqlite --package 言舟 --version '^1.1'
+yanbao add postgres --package 言库象城 --version '^1.1'
+yanbao add mysql --package 言库海豚 --version '^1.1'
+yanbao add orm --package 言映 --version '^1.1'
 yanbao add html --package 言页 --version '^1.0'
-yanbao add markdown --package 言章 --version '^1.0'
-yanbao add web --version '^1.0'
-yanbao add test --package 言试 --version '^1.0' --dev
+yanbao add markdown --package 言章 --version '^1.1'
+yanbao add web --version '^1.1'
+yanbao add test --package 言试 --version '^1.1' --dev
 ```
 
-每条命令都会更新格式 2 清单并重解完整图。应用通常只添加需要的顶层库，不应一次复制
-全部命令。
+每条命令都会更新格式 2 清单并重解完整图。应用通常只添加需要的顶层库，不应一次复制全部命令。
 
 ## 手工固定 Git 标签
 

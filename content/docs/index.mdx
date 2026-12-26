@@ -1,40 +1,91 @@
 ---
 title: 言序文档
-description: 从第一行现代中文程序，到具有清晰模块、依赖与权限边界的完整项目。
+description: 从第一行现代中文程序，到多文件面向对象、字节码 VM、言包 0.8.0 与 24 库官方注册表的完整文档。
 ---
 
-言序是一门由 Rust 实现的现代中文编程语言。中文关键字、中文标识符与全角标点直接进入语法；类型、模块、结构化错误、树解释器、字节码 VM 和工程工具共同约束程序边界。
+<DocHero />
 
-<Callout type="info" title="当前稳定基线">
-  本站对应言序核心 1.2.1、言包 0.7.0、言据 1.2.0 与 VS Code 扩展 1.4.0（17 个官方生态库已发布 `1.1.0` 正式版）。1.1.18 与 1.1.19 没有形成稳定 Release；从 1.1.17 应直接升级到 1.1.20 或 1.2.1。页面会区分语言核心、标准库、官方工具和独立生态包，不把规划中的能力写成现状。
+<BaselineStrip />
+
+## 快速上手
+
+<InstallDeck />
+
+<Callout type="info" title="当前稳定基线与文档边界">
+  本站对应 **言序核心 1.2.1**、**言包 0.8.0**、**VS Code 扩展 1.6.0** 与 **言据 1.2.0**；全部 **24 个官方生态库**已上架 [`get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/) 只读包注册表（其中 17 个多文件面向对象重构库已发布 `1.1.0` 正式版）。1.1.18 与 1.1.19 未形成稳定 Release；从 1.1.17 应直接升级到 1.1.20 或 1.2.1。
 </Callout>
 
-## 第一次使用
+## 核心学习路径
 
-<Cards>
-  <Card title="开始使用" description="安装环境，配置编辑器，运行第一份程序并创建项目" href="/getting-started/" />
-  <Card title="学习语言" description="按基础、控制流、函数、容器、对象与模块的顺序学习" href="/language/" />
-  <Card title="项目工程" description="理解清单、完整锁图、权限、资源、测试与发布" href="/projects/" />
-  <Card title="快速参考" description="查询文法、CLI、公共格式、错误与兼容政策" href="/reference/" />
-</Cards>
+<TrackGrid>
+  <TrackCard
+    index="01"
+    title="开始使用"
+    tag="5 分钟上手"
+    description="安装言序 1.2.1 与言包 0.8.0，配置 VS Code 扩展 1.6.0，运行第一份程序并建立日常反馈循环。"
+    href="/getting-started/"
+  />
+  <TrackCard
+    index="02"
+    title="学习语言"
+    tag="语法与类型"
+    description="系统掌握渐进类型、联合/可空收窄、面向对象继承、多文件扁平导入与门面重导出（[公] 引…取…）、结构化错误与协作任务。"
+    href="/language/"
+  />
+  <TrackCard
+    index="03"
+    title="项目工程"
+    tag="清单与沙箱"
+    description="理解格式 2 清单、完整确定性锁图、15 项默认拒绝权限边界、资源打包与可离线复现的发布流程。"
+    href="/projects/"
+  />
+  <TrackCard
+    index="04"
+    title="工具链"
+    tag="言包 · LSP · DAP"
+    description="使用言包 0.8.0（--official 注册表直连、-j 波次工作区、12 项审计）、VS Code 1.6.0、VM 调试与 YXB 应用构建。"
+    href="/tooling/"
+  />
+</TrackGrid>
 
-## 按任务查找
+## 查阅与进阶
 
-<Cards>
-  <Card title="标准库" description="查询 25 个版本化标准模块及其平台与权限边界" href="/standard-library/" />
-  <Card title="工具链" description="使用言包、VS Code、检查、格式化、测试、构建与发布工具" href="/tooling/" />
-  <Card title="实践指南" description="组合配置、Web、嵌入与参考项目完成真实任务" href="/guides/" />
-  <Card title="生态" description="了解言据、Web 与网络、第三方包和桌面应用方案" href="/ecosystem/" />
-  <Card title="设计与贡献" description="面向实现者阅读架构、提案流程、贡献规范和长期路线" href="/design/" />
-</Cards>
+<TrackGrid>
+  <TrackCard
+    index="05"
+    title="标准库"
+    tag="25 个核心模块"
+    description="查询文字、字节、容器、文件、网络、套接字、JSON、哈希、正则、日期、进程与测试模块及其平台与权限边界。"
+    href="/standard-library/"
+  />
+  <TrackCard
+    index="06"
+    title="官方生态与 24 库"
+    tag="get.yanxu.dev"
+    description="浏览言据、Web 与网络、数据库驱动与 ORM、校验/测试/日志等 24 个官方独立包，一行命令校验直装。"
+    href="/ecosystem/"
+  />
+  <TrackCard
+    index="07"
+    title="实践指南"
+    tag="真实工程"
+    description="组合配置管理、Web 服务、Rust/C/WASI 宿主嵌入与完整参考项目交付生产应用。"
+    href="/guides/"
+  />
+  <TrackCard
+    index="08"
+    title="参考手册"
+    tag="规范与迁移"
+    description="速查简化文法、CLI 参数、YXE/YXW 诊断码、公共格式版本、兼容政策与 1.1.6–1.2.1 迁移指南。"
+    href="/reference/"
+  />
+</TrackGrid>
 
 ## 建议阅读顺序
 
-1. 完成[安装](/getting-started/installation/)、[编辑器设置](/getting-started/editor/)和[第一份程序](/getting-started/first-program/)。
-2. 创建[第一个项目](/getting-started/first-project/)，形成[日常反馈循环](/getting-started/daily-workflow/)。
-3. 沿[语言学习路线](/language/)掌握可复用程序所需的核心概念。
-4. 在需要时进入[项目工程](/projects/)、[标准库](/standard-library/)或[实践指南](/guides/)。
+1. 完成[安装](/getting-started/installation/)、[配置编辑器](/getting-started/editor/)与[第一份程序](/getting-started/first-program/)。
+2. 创建[第一个项目](/getting-started/first-project/)并建立[日常工作流](/getting-started/daily-workflow/)。
+3. 沿[语言指南](/language/)掌握类型、多文件面向对象门面与错误模型，随后按需查阅[标准库](/standard-library/)与[项目工程](/projects/)。
+4. 若你计划参与语言内核实现或提交提案，再进入[设计与贡献](/design/)了解架构与长期路线图。
 
-语言核心不内置 Web 框架或桌面控件；这些能力在独立生态包中按自己的版本与兼容政策演进。若你准备修改语言实现，再进入[设计与贡献](/design/)，不必把路线图当作入门前置。
-
-正式发行版见[下载中心](https://yanxu.dev/download/)，语言实现与可运行示例见[YanXuLang/yanxu](https://github.com/YanXuLang/yanxu)。
+正式六平台发行归档见[官网下载中心](https://yanxu.dev/download/)，全部 24 个官方生态包见[官方只读包注册表](https://get.yanxu.dev/packages/)，语言核心源码见 [YanXuLang/yanxu](https://github.com/YanXuLang/yanxu)。

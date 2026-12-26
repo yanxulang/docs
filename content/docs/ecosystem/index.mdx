@@ -1,17 +1,45 @@
 ---
 title: 生态
-description: 了解在语言核心之外独立版本化、独立发布的官方与社区能力。
+description: 探索 24 个已上架 get.yanxu.dev 官方只读注册表的独立生态库，覆盖数据格式、Web、数据库、测试与桌面应用。
 ---
 
-言序核心负责语言、标准库、执行器和公共工程协议；生态项目通过普通包、原生扩展或独立工具补充应用能力。它们各有版本、仓库、兼容政策和生产边界。
+言序核心负责语言语义、25 个标准库模块、解释器/字节码执行器与公共工程协议；应用层能力由独立版本化、独立发布的官方生态包承载。
 
-<Cards>
-  <Card title="言据" description="中文结构化数据格式、校验、转换、流与错误模型" href="/ecosystem/yanju/" />
-  <Card title="Web 与网络" description="言枢、言标、安全 HTML、HTTP/1.1 与完整参考项目" href="/ecosystem/web/" />
-  <Card title="21 个稳定库" description="基础、网络、数据库、ORM、测试、GUI 与发布指南" href="/ecosystem/libraries/" />
-  <Card title="桌面应用" description="在言窗 1.0 与言界 1.0 + 言台 1.0 两条稳定路线之间选择" href="/ecosystem/desktop/" />
-</Cards>
+全部 **24 个官方生态库**均已接入 [`https://get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/) 只读包注册表（由 GitHub Actions 从固定提交逐字节复现打包并核对 SHA-256），配合 **言包 0.8.0** 可使用 `yanbao add <包名> --official` 一行直装。
 
-选择生态包前先核对其 Release、最低核心版本、锁定来源、权限和测试范围。核心版本号不能
-代替生态包自己的稳定性声明。准备发布自己的库时，遵循
-[第三方库编写指南](/ecosystem/libraries/authoring/)。
+<TrackGrid>
+  <TrackCard
+    index="01"
+    title="言据（yanju 1.2.0）"
+    tag="数据格式"
+    description="面向中文文本的结构化数据交换格式（.yj），支持双向 JSON 转换、路径查询、流式解析与校验。"
+    href="/ecosystem/yanju/"
+  />
+  <TrackCard
+    index="02"
+    title="Web 与网络栈（1.1.0）"
+    tag="6 个官方包"
+    description="言枢 Web 框架、言标模板、严格 HTTP/1.1、言访客户端、安全 HTML、Markdown 与 HS256 JWT。"
+    href="/ecosystem/web/"
+  />
+  <TrackCard
+    index="03"
+    title="基础与数据库生态库"
+    tag="24 库全览"
+    description="言库协议、SQLite / PostgreSQL / MySQL 六目标原生驱动、言映 ORM、言验、言试、言令、言时、言录与言容。"
+    href="/ecosystem/libraries/"
+  />
+  <TrackCard
+    index="04"
+    title="原生桌面应用（三轨定位）"
+    tag="跨端 · macOS · 维护态"
+    description="跨平台主力言界 1.1.0 + 言台 1.0.0、macOS 原生 SwiftUI 言麦 1.1.0 与稳定维护态言窗 1.0.2。"
+    href="/ecosystem/desktop/"
+  />
+</TrackGrid>
+
+<Callout type="info" title="1.2.1 多文件面向对象重构">
+  全部 17 个大型官方生态库（覆盖 Web、数据库、ORM、测试、校验、日志、CLI、容器、日期时间、言界与言麦）均已采用言序 `1.2.1` 多文件扁平导入与门面重导出架构重构并发布 `1.1.0` 正式版，对外公开 API 保持 100% 向后兼容。
+</Callout>
+
+选择生态包前先核对其 Release、最低核心版本、锁定来源、权限和测试范围。核心版本号不能代替生态包自己的稳定性声明。准备发布自己的库时，遵循[第三方库编写指南](/ecosystem/libraries/authoring/)。
