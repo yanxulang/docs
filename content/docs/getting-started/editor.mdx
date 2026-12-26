@@ -1,20 +1,19 @@
 ---
 title: 配置编辑器
-description: 安装官方 VS Code 扩展，并确认高亮、格式化、诊断与调试入口。
+description: 安装官方 VS Code 扩展 1.6.0，配置上下文语法高亮、多文件门面 LSP 与双运行时 DAP 调试。
 ---
 
-在 VS Code 扩展市场搜索 **言序**，或从[官方扩展仓库](https://github.com/YanXuLang/vscode-extension)安装当前发布版 1.4.0。扩展识别 `.yx` 文件和 `yanxu`、`yx`、`言序`三种代码块语言标识。
+从 [VS Code 扩展正式发行页](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.6.0) 下载最新 **`yanxu-language-1.6.0.vsix`**，在 VS Code 扩展视图右上角菜单中选择 **「从 VSIX 安装…」** 即可使用（扩展同时识别 `.yx` 文卷与 `yanxu`、`yx`、`言序` 三种代码块语言标识）。
 
-打开一个 `.yx` 文卷后，确认以下能力可用：
+打开一个 `.yx` 文卷或言序项目后，确认以下能力可用：
 
-- 关键字、类型、声明、调用、文字、数字与注释使用不同语义颜色；
-- 保存或“格式化文档”调用 `yanxu 格`；
-- 问题面板显示词法、语法与类型诊断；
-- 定义、引用、重命名、悬停、补全和文档符号来自 `yanxu 语言服务`；
-- 调试配置通过 `yanxu 调试服务`连接 DAP。
+- **上下文精准高亮**：区分关键字、类型、声明、调用、文字、数字与注释，并在 `[公] 引「路径」取 成员 [为 别名]；` 中精确高亮 `取` 而不误伤 `法 取（）` 等普通标识符；
+- **格式化与静态诊断**：保存或“格式化文档”直接调用 `yanxu 格`，问题面板实时展示 `YXE/YXD/YXW` 诊断与默认 Lint；
+- **多文件门面 LSP**：支持跨文件定义跳转、悬停、上下文 `取`/`为` 与成员补全、`workspace/symbol` 全局符号搜索、跨文件引用查找以及受工作区边界保护的安全重命名；
+- **双运行时 DAP 调试**：通过 `yanxu 调试服务` 连接断点、单步（含 `stepOut`）、调用栈与变量检查，可在 `launch.json` 中选择树解释器（`interpreter`）或字节码虚拟机（`vm`）后端。
 
-扩展默认从 `PATH` 查找 `yanxu`。如果终端能执行 `yanxu --version`，但扩展仍找不到核心，请在 VS Code 中重载窗口，并确认图形应用继承了更新后的环境变量。
+扩展默认从 `PATH` 查找 `yanxu`，也可通过设置项 `yanxu.executablePath` 显式指定二进制路径。如果终端能执行 `yanxu --version`，但扩展仍找不到核心，请在 VS Code 中执行 **“开发人员: 重新加载窗口”** 以继承更新后的环境变量。
 
-编辑器只是核心工具的入口：CI 和命令行仍应直接运行检查、格式化与测试。完整设置和调试配置见[VS Code 扩展](/tooling/vscode/)。
+编辑器是核心工具链的交互入口：CI 与命令行仍应直接运行 `yanxu check`、`yanxu fmt` 与 `yanxu test`。完整功能、代码片段与调试配置见[VS Code 扩展](/tooling/vscode/)。
 
 下一步编写[第一份程序](/getting-started/first-program/)。

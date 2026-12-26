@@ -14,11 +14,26 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
 import { gitConfig } from '@/lib/shared';
 
+const sectionLabels: Record<string, string> = {
+  'getting-started': '开始使用',
+  language: '语言指南',
+  projects: '项目工程',
+  tooling: '工程工具链',
+  'standard-library': '标准库（25 模块）',
+  guides: '实践指南',
+  ecosystem: '官方生态',
+  reference: '参考手册',
+  design: '设计与贡献',
+};
+
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  const isHome = !params.slug?.length;
+  const sectionKey = params.slug?.[0];
+  const sectionLabel = sectionKey ? sectionLabels[sectionKey] : undefined;
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const canonicalUrl = new URL(page.url, 'https://docs.yanxu.dev/').toString();
@@ -35,8 +50,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
 
   return (
     <DocsPage
-      toc={page.data.toc}
-      full={page.data.full}
+      toc={isHome ? [] : page.data.toc}
+      full={isHome ? true : page.data.full}
       role="main"
       tableOfContent={{ container: { role: 'complementary', 'aria-labelledby': 'toc-title' } }}
       tableOfContentPopover={{ enabled: false }}
@@ -45,24 +60,28 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
       />
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
-        />
-      </div>
-      {page.data.toc.length > 0 && (
-        <InlineTOC items={page.data.toc} className="xl:hidden">
-          本页目录
-        </InlineTOC>
+      {!isHome && (
+        <>
+          {sectionLabel && <p className="yx-chapter-eyebrow">{sectionLabel}</p>}
+          <DocsTitle>{page.data.title}</DocsTitle>
+          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+          <div className="flex flex-row gap-2 items-center border-b pb-6">
+            <MarkdownCopyButton markdownUrl={markdownUrl} />
+            <ViewOptionsPopover
+              markdownUrl={markdownUrl}
+              githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
+            />
+          </div>
+          {page.data.toc.length > 0 && (
+            <InlineTOC items={page.data.toc} className="xl:hidden">
+              本页目录
+            </InlineTOC>
+          )}
+        </>
       )}
       <DocsBody>
         <MDX
           components={getMDXComponents({
-            // this allows you to link to other pages with relative file paths
             a: createRelativeLink(source, page),
           })}
         />

@@ -14,18 +14,21 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <span className="flex items-center gap-2">
-          <Image src="/icon.svg" alt="" width={28} height={28} />
-          <span>{appName}</span>
+        <span className="flex items-center gap-2.5">
+          <Image src="/icon.svg" alt="" width={28} height={28} className="rounded-md" />
+          <span className="font-semibold tracking-tight">{appName}</span>
+          <span className="yx-brand-pill">1.2.1</span>
         </span>
       ),
     },
     links: [
+      { text: '开始使用', url: '/getting-started/' },
       { text: '学习语言', url: '/language/' },
       { text: '项目工程', url: '/projects/' },
       { text: '工具链', url: '/tooling/' },
       { text: '参考', url: '/reference/' },
-      { text: '官网 ↗', url: 'https://yanxu.dev/' },
+      { text: '注册表 ↗', url: 'https://get.yanxu.dev/packages/', external: true },
+      { text: '官网 ↗', url: 'https://yanxu.dev/', external: true },
       {
         type: 'icon',
         text: 'GitHub',
