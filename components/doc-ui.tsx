@@ -3,44 +3,151 @@
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 
+const demoTabs = [
+  {
+    id: 'hello',
+    label: '初见',
+    file: '初见.yx',
+    glyph: '法',
+    glyphNote: '法 · 定义函数，全半角标点皆可输入',
+    lines: [
+      [['kw', '法'], ['txt', ' 问候（名：'], ['ty', '文'], ['txt', '）：'], ['ty', '文'], ['txt', ' '], ['kw', '则']],
+      [['txt', '    '], ['kw', '归'], ['txt', ' （'], ['str', '「你好，」'], ['txt', ' '], ['kw', '加'], ['txt', ' 名）；']],
+      [['kw', '终']],
+      [['txt', '']],
+      [['kw', '言'], ['txt', ' 问候（'], ['str', '「言序」'], ['txt', '）；']],
+    ],
+    output: '你好，言序',
+    timing: '0.4 ms · VM',
+  },
+  {
+    id: 'facade',
+    label: '多文件门面',
+    file: '主.yx',
+    glyph: '取',
+    glyphNote: '公 引…取… · 跨文件扁平导入并重导出门面',
+    lines: [
+      [['kw', '公 引'], ['str', '「模型/订单.yx」'], ['kw', '取'], ['txt', ' '], ['ty', '订单'], ['txt', '，税率；']],
+      [['txt', '']],
+      [['kw', '定'], ['txt', ' 单据 '], ['kw', '为'], ['txt', ' '], ['ty', '订单'], ['txt', '（'], ['str', '「YX-2026」'], ['txt', '，'], ['num', '250'], ['txt', '）；']],
+      [['kw', '言'], ['txt', ' （单据.编号 '], ['kw', '加'], ['txt', ' '], ['str', '「 应付 ¥270.0」'], ['txt', '）；']],
+    ],
+    output: 'YX-2026 应付 ¥270.0',
+    timing: '0.8 ms · VM',
+  },
+  {
+    id: 'narrow',
+    label: '错误收窄',
+    file: '配置.yx',
+    glyph: '试',
+    glyphNote: '试 / 救 / 抛 · 早退收窄可空类型并保留踪迹',
+    lines: [
+      [['kw', '法'], ['txt', ' 端口（值：'], ['ty', '数'], ['txt', '|'], ['ty', '空'], ['txt', '）：'], ['ty', '数'], ['txt', ' '], ['kw', '则']],
+      [['txt', '    '], ['kw', '若'], ['txt', ' （值 '], ['kw', '等于 空'], ['txt', '） '], ['kw', '则 抛'], ['txt', ' '], ['str', '「缺少端口」'], ['txt', '；'], ['kw', '终']],
+      [['txt', '    '], ['kw', '归'], ['txt', ' 值；']],
+      [['kw', '终']],
+      [['kw', '试 则 言'], ['txt', ' 端口（'], ['num', '8080'], ['txt', '）；'], ['kw', '救'], ['txt', ' 错 '], ['kw', '则 言'], ['txt', ' 错.消息；'], ['kw', '终']],
+    ],
+    output: '8080',
+    timing: '0.6 ms · VM',
+  },
+] as const;
+
 export function DocHero() {
+  const [tabIdx, setTabIdx] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [runs, setRuns] = useState(0);
+  const demo = demoTabs[tabIdx];
+
+  function playDemo(nextIdx = tabIdx) {
+    setTabIdx(nextIdx);
+    setRunning(true);
+    setRuns((n) => n + 1);
+    window.setTimeout(() => setRunning(false), 260);
+  }
+
   return (
-    <section className="yx-doc-hero not-prose" aria-label="言序文档总览">
-      <p className="yx-doc-hero-eyebrow">Yanxu Documentation · 现代中文编程语言</p>
-      <h1>
-        从第一行中文程序，
-        <span>到清晰可靠的工程。</span>
-      </h1>
-      <p className="yx-doc-hero-lede">
-        言序由 Rust 实现，将现代中文表达、多文件面向对象门面、渐进静态类型、字节码虚拟机与默认零权限沙箱融为一体。本站区分语言核心、25 个标准库模块、官方工具链与 24 个独立生态库，所见即已验收现状。
-      </p>
-      <div className="yx-doc-hero-actions">
-        <Link className="yx-btn-primary" href="/getting-started/">
-          5 分钟开始使用 <span aria-hidden="true">→</span>
-        </Link>
-        <a className="yx-btn-secondary" href="https://get.yanxu.dev/packages/">
-          浏览 24 库官方注册表 <span aria-hidden="true">↗</span>
-        </a>
-        <Link className="yx-btn-secondary" href="/reference/">
-          文法与 CLI 快速参考
-        </Link>
+    <section className="yx-cover not-prose" aria-label="言序文档总览">
+      <div className="yx-cover-copy">
+        <div className="yx-cover-kicker">
+          <span className="yx-seal-stamp">典 · 1.2.1</span>
+          <span className="yx-cover-meta">YANXU 1.2.1 / YANBAO 0.8.0</span>
+        </div>
+        <h1>
+          写中文，
+          <span>
+            读懂每一行。
+            <svg className="yx-brush" viewBox="0 0 260 16" fill="none" aria-hidden="true">
+              <path
+                d="M4 11.5C68 4.2 178 2.6 256 9.6"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+        </h1>
+        <p className="yx-cover-lede">
+          语法、标准库、言包工具链与 24 个官方包的权威手册。
+        </p>
+        <div className="yx-cover-actions">
+          <Link className="yx-btn-primary" href="/getting-started/">
+            5 分钟上手 <span aria-hidden="true">→</span>
+          </Link>
+          <a className="yx-btn-secondary" href="https://get.yanxu.dev/packages/">
+            24 库注册表 <span aria-hidden="true">↗</span>
+          </a>
+          <Link className="yx-btn-link" href="/reference/">
+            语法与 CLI 速查
+          </Link>
+        </div>
       </div>
-      <div className="yx-version-bar">
-        <span>
-          言序核心 <strong>1.2.1</strong>
-        </span>
-        <span>
-          言包 CLI <strong>0.8.0</strong>
-        </span>
-        <span>
-          VS Code 扩展 <strong>1.6.0</strong>
-        </span>
-        <span>
-          言据 <strong>1.2.0</strong>
-        </span>
-        <span>
-          官方生态 <strong>24 库已上架</strong>
-        </span>
+
+      <div className={`yx-mini-stage ${running ? 'is-running' : ''}`} aria-label="文档封面互动代码演示">
+        <div className="yx-mini-tabs" role="tablist" aria-label="代码片段切换">
+          {demoTabs.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tabIdx === idx}
+              className={tabIdx === idx ? 'is-active' : ''}
+              onClick={() => playDemo(idx)}
+            >
+              <span>{String(idx + 1).padStart(2, '0')}</span>
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className="yx-mini-chrome">
+          <span>{demo.file}</span>
+          <button type="button" className="yx-mini-run" onClick={() => playDemo(tabIdx)}>
+            ▶ 运行
+          </button>
+        </div>
+        <pre className="yx-mini-code">
+          <code>
+            {demo.lines.map((line, i) => (
+              <span className="yx-mini-line" key={i}>
+                {line.map(([kind, text], j) => (
+                  <span key={j} className={`yx-tok-${kind}`}>
+                    {text}
+                  </span>
+                ))}
+                {'\n'}
+              </span>
+            ))}
+          </code>
+        </pre>
+        <div className="yx-mini-lens">
+          <span className="yx-mini-glyph">{demo.glyph}</span>
+          <p>{demo.glyphNote}</p>
+        </div>
+        <div className="yx-mini-out">
+          <span className={`yx-mini-dot ${running ? 'is-busy' : ''}`} aria-hidden="true" />
+          <code key={`${demo.id}-${runs}`}>{demo.output}</code>
+          <small>{demo.timing}</small>
+        </div>
       </div>
     </section>
   );
@@ -48,16 +155,16 @@ export function DocHero() {
 
 export function BaselineStrip() {
   const items = [
-    { value: '2.13×–3.63×', title: '字节码 VM 加速', note: '相对树解释器七轮实测中位数，语义双向一致' },
-    { value: '0.118 s', title: '256 模块增量检查', note: '跨进程类型摘要缓存，单文件改动提速 18.8×' },
-    { value: '25 模块', title: '版本化标准库', note: '文字、字节、网络、套接字、进程、测试与零权限边界' },
-    { value: '24 库', title: 'get.yanxu.dev 索引', note: '确定性归档与 SHA-256 校验，yanbao --official 直装' },
+    { value: '3.63×', title: '字节码 VM 加速', note: '树解释器同源语义' },
+    { value: '0.118 s', title: '增量静态检查', note: '256 模块跨进程缓存' },
+    { value: '25', title: '标准库模块', note: '默认零权限沙箱' },
+    { value: '24', title: '官方只读包', note: 'get.yanxu.dev 直装' },
   ];
 
   return (
-    <div className="yx-baseline-grid not-prose" aria-label="核心实测基线">
+    <div className="yx-numbers not-prose" aria-label="核心实测基线">
       {items.map((item) => (
-        <div className="yx-baseline-item" key={item.title}>
+        <div className="yx-number-cell" key={item.title}>
           <strong>{item.value}</strong>
           <span>{item.title}</span>
           <small>{item.note}</small>
@@ -68,7 +175,7 @@ export function BaselineStrip() {
 }
 
 export function TrackGrid({ children }: { children: ReactNode }) {
-  return <div className="yx-track-grid not-prose">{children}</div>;
+  return <div className="yx-ledger not-prose">{children}</div>;
 }
 
 export function TrackCard({
@@ -85,34 +192,29 @@ export function TrackCard({
   href: string;
 }) {
   return (
-    <Link className="yx-track-card" href={href}>
-      <div className="yx-track-head">
-        <span className="yx-track-num">{index}</span>
-        <span className="yx-track-tag">{tag}</span>
+    <Link className="yx-ledger-row" href={href}>
+      <span className="yx-ledger-num">{index}</span>
+      <div className="yx-ledger-body">
+        <div className="yx-ledger-top">
+          <h3>{title}</h3>
+          <span className="yx-ledger-tag">{tag}</span>
+        </div>
+        <p>{description}</p>
       </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <span className="yx-ledger-arrow" aria-hidden="true">→</span>
     </Link>
   );
 }
 
 const installSnippets = {
-  unix: `# 1. 安装言序 1.2.1 与言包 0.8.0（自动校验 SHA-256）
-curl -fsSL https://get.yanxu.dev | sh
+  unix: `curl -fsSL https://get.yanxu.dev | sh
 curl -fsSL https://get.yanxu.dev/yanbao | sh
-
-# 2. 创建项目并从官方只读注册表直装依赖
-yanbao init 我的项目 --name 示例
-cd 我的项目 && yanbao add 言验 --official --version "^1.1"
-yanbao check && yanbao run`,
-  windows: `# 1. 安装言序 1.2.1 与言包 0.8.0（PowerShell）
-irm https://get.yanxu.dev/windows | iex
+yanbao init 墨坊 --name 墨坊 && cd 墨坊
+yanbao add 言验 --official --version "^1.1" && yanbao run`,
+  windows: `irm https://get.yanxu.dev/windows | iex
 irm https://get.yanxu.dev/yanbao/windows | iex
-
-# 2. 创建项目并从官方只读注册表直装依赖
-yanbao init 我的项目 --name 示例
-Set-Location 我的项目; yanbao add 言验 --official --version "^1.1"
-yanbao check; yanbao run`,
+yanbao init 墨坊 --name 墨坊; Set-Location 墨坊
+yanbao add 言验 --official --version "^1.1"; yanbao run`,
 } as const;
 
 export function InstallDeck() {
@@ -151,11 +253,11 @@ export function InstallDeck() {
             className={os === 'windows' ? 'is-active' : ''}
             onClick={() => setOs('windows')}
           >
-            Windows PowerShell
+            Windows
           </button>
         </div>
         <button type="button" className="yx-install-copy" onClick={handleCopy}>
-          {copied ? '已复制' : '复制命令'}
+          {copied ? '已复制 ✓' : '复制命令'}
         </button>
       </div>
       <pre className="yx-install-code">

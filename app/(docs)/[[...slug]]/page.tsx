@@ -15,15 +15,15 @@ import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
 import { gitConfig } from '@/lib/shared';
 
 const sectionLabels: Record<string, string> = {
-  'getting-started': '开始使用',
-  language: '语言指南',
-  projects: '项目工程',
-  tooling: '工程工具链',
-  'standard-library': '标准库（25 模块）',
-  guides: '实践指南',
-  ecosystem: '官方生态',
-  reference: '参考手册',
-  design: '设计与贡献',
+  'getting-started': '壹 · 开始使用',
+  language: '贰 · 语言指南',
+  projects: '叁 · 项目工程',
+  tooling: '肆 · 工具链',
+  'standard-library': '伍 · 标准库',
+  guides: '陆 · 实践指南',
+  ecosystem: '柒 · 官方生态',
+  reference: '捌 · 参考手册',
+  design: '玖 · 设计与贡献',
 };
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
