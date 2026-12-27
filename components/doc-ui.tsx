@@ -70,8 +70,8 @@ export function DocHero() {
     <section className="yx-cover not-prose" aria-label="言序文档总览">
       <div className="yx-cover-copy">
         <div className="yx-cover-kicker">
-          <span className="yx-seal-stamp">典 · 1.2.1</span>
-          <span className="yx-cover-meta">YANXU 1.2.1 / YANBAO 0.8.0</span>
+          <span className="yx-seal-stamp">典 · 1.5.0 LTS</span>
+          <span className="yx-cover-meta">YANXU 1.5.0 LTS / YANBAO 1.1.0</span>
         </div>
         <h1>
           写中文，
@@ -157,7 +157,7 @@ export function BaselineStrip() {
   const items = [
     { value: '3.63×', title: '字节码 VM 加速', note: '树解释器同源语义' },
     { value: '0.118 s', title: '增量静态检查', note: '256 模块跨进程缓存' },
-    { value: '25', title: '标准库模块', note: '默认零权限沙箱' },
+    { value: '28', title: '标准库模块', note: '默认零权限沙箱' },
     { value: '24', title: '官方只读包', note: 'get.yanxu.dev 直装' },
   ];
 

@@ -90,13 +90,13 @@ const layout = read('lib/layout.shared.tsx');
 assert.ok(!/图形|GUI|桌面|言窗|言界/i.test(layout), '顶栏不得包含桌面界面入口');
 
 const packageJson = JSON.parse(read('package.json'));
-assert.equal(packageJson.version, '1.2.1');
-assert.match(read('content/docs/standard-library/index.mdx'), /25 个标准模块/);
+assert.equal(packageJson.version, '1.5.0');
+assert.match(read('content/docs/standard-library/index.mdx'), /28 个标准模块/);
 assert.match(read('app/layout.tsx'), /metadataBase:\s*new URL\('https:\/\/docs\.yanxu\.dev\/'\)/);
 
 const docsCi = read('.github/workflows/ci.yml');
-assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v1\.2\.1/, '语言示例 CI 未固定言序 1.2.1');
-assert.match(docsCi, /yanxu: \['1\.1\.9', '1\.2\.1'\]/, '言界示例 CI 未覆盖最低与当前工具链');
+assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v1\.5\.0/, '语言示例 CI 未固定言序 1.5.0');
+assert.match(docsCi, /yanxu: \['1\.1\.9', '1\.5\.0'\]/, '言界示例 CI 未覆盖最低与当前工具链');
 assert.match(docsCi, /ref: v\$\{\{ matrix\.yanxu \}\}/, '言界示例 CI 未按矩阵固定工具链标签');
 assert.match(read('content/docs/language/binary-data.mdx'), /单值硬上限为 16 MiB/);
 assert.match(read('content/docs/reference/project-format.mdx'), /\| 字节码块 \| 2 \| 2 \|/);
@@ -106,20 +106,34 @@ const migrationMeta = JSON.parse(read('content/docs/reference/migrations/meta.js
 for (let patch = 6; patch <= 20; patch += 1) {
   assert.ok(migrationMeta.pages.includes(`1.1.${patch}`), `迁移导航缺少 1.1.${patch}`);
 }
-assert.ok(migrationMeta.pages.includes('1.2.0'), '迁移导航缺少 1.2.0');
-assert.ok(migrationMeta.pages.includes('1.2.1'), '迁移导航缺少 1.2.1');
+for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.4.0', '1.5.0']) {
+  assert.ok(migrationMeta.pages.includes(version), `迁移导航缺少 ${version}`);
+}
 assert.match(read('content/docs/reference/migrations/1.1.20.mdx'), /1\.1\.17 用户应直接升级到 1\.1\.20/);
 assert.match(read('content/docs/reference/migrations/1.2.0.mdx'), /YXE1xx–7xx/);
 assert.match(read('content/docs/reference/migrations/1.2.1.mdx'), /引「路径」取/);
+assert.match(read('content/docs/reference/migrations/1.3.0.mdx'), /yanxu-runtime/);
+assert.match(read('content/docs/reference/migrations/1.4.0.mdx'), /循环引用 GC/);
+assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /28 个标准模块/);
+assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /release\/1\.5-lts/);
 const packageManager = read('content/docs/tooling/package-manager.mdx');
 for (const requirement of [
-  '0.7.0', '言序 1.2.1', 'CLI001..CLI010', 'TXN001..TXN005',
+  '0.7.0', '1.1.0', '言序 1.5.0', 'yanbao search', 'yanbao info', 'yanbao publish --github',
+  'community-index.json', 'CLI001..CLI010', 'TXN001..TXN005',
   '--message-format', 'AUDIT_CAPABILITY_MISSING', 'CycloneDX 1.5',
   '--keep-going', '--member', 'WORKSPACE_MEMBER_NOT_FOUND',
   '-j', 'publish', 'yank',
 ]) {
   assert.ok(packageManager.includes(requirement), `言包文档缺少 ${requirement}`);
 }
+assert.match(read('content/docs/getting-started/editor.mdx'), /v1\.7\.0/);
+assert.match(read('content/docs/tooling/vscode.mdx'), /v1\.7\.0/);
+assert.match(read('content/docs/ecosystem/web/http.mdx'), /1\.2\.0/);
+assert.match(read('content/docs/ecosystem/web/framework.mdx'), /1\.2\.0/);
+assert.match(read('content/docs/ecosystem/web/framework.mdx'), /TLS 1\.3/);
+assert.match(read('content/docs/ecosystem/libraries/markdown.mdx'), /1\.1\.1/);
+assert.match(read('content/docs/design/roadmap.mdx'), /release\/1\.5-lts/);
+assert.match(read('content/docs/design/roadmap.mdx'), /2\.0\.0-alpha\.\*/);
 const desktopManifest = read('examples/desktop/言序.toml');
 assert.match(desktopManifest, /言序 = ">=1\.1\.9"/);
 assert.match(desktopManifest, /版本 = "1\.0\.0"/);
@@ -137,7 +151,7 @@ assert.match(desktopLock, /minimum_yanxu = ">=1\.1\.9"/);
 assert.match(desktopLock, /\[package\.native\][\s\S]*?abi = 2/);
 const desktopCompatibility = read('content/docs/ecosystem/desktop/compatibility.mdx');
 for (const requirement of [
-  '1.1.9', '1.2.1', '0.7.0', '1.0.0', '1.1.0', '1.0.2', '1.1.2',
+  '1.1.9', '1.5.0', '1.2.1', '0.7.0', '1.0.0', '1.1.0', '1.0.2', '1.1.2',
   '平台 1.7', '事件 1.3', '无障碍 1.0', '绘制 1.1', '70 个稳定错误码',
 ]) {
   assert.ok(desktopCompatibility.includes(requirement), `桌面兼容矩阵缺少 ${requirement}`);

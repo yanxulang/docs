@@ -1,22 +1,22 @@
 ---
 title: VS Code 扩展
-description: 安装并使用言序官方 VS Code 扩展 1.6.0，获得上下文高亮、多层门面 LSP 与双运行时 DAP 调试。
+description: 安装并使用言序官方 VS Code 扩展 v1.7.0，获得 28 模块补全、清单监听 LSP 与默认字节码 VM 调试。
 ---
 
-言序官方 VS Code 扩展当前最新正式版为 **[`v1.6.0`](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.6.0)**，完整对接言序核心 1.2.1 与 M4 开发者工具链能力：
+言序官方 VS Code 扩展当前最新正式版为 **[`v1.7.0`](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.7.0)**，已同时上架 [VS Code Marketplace（`yanxulang.yanxu-language`）](https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language) 与 GitHub Releases，完整对齐 **言序 1.5.0 LTS**：
 
 ## 核心能力
 
 - **上下文精准语法高亮**：完整支持 `.yx` 文卷与 Markdown 中的 `yanxu` / `yx` / `言序` 代码块；精准识别 `[公] 引「路径」取 成员 [为|作 别名]；` 扁平导入语句中的 `取` 与 `为`/`作`，同时保证 `法 取（）`、`定 取` 等普通标识符不被误标为关键字。
-- **多层门面符号索引与离线补全**：解析格式 2 `言序.toml` 根依赖别名、显式导出与多层 `公 引…取…` 门面重导出链，支持可点击导入路径跳转、别名类成员补全与 25 个标准模块离线补全快照，同时隔离未声明的传递依赖。
-- **深度 LSP 语义编辑**：自动启动 `yanxu 语言服务`，提供实时 `YXE/YXD/YXW` 诊断与 5 条默认 Lint、跨文件定义跳转、悬停类型签名、上下文 `取`/`为` 补全、`workspace/symbol` 全局符号检索、跨文件引用查找以及受工作区边界保护的安全重命名（拒绝改写外部只读依赖包缓存）。
+- **28 模块标准库快照与多层门面索引**：解析格式 2 `言序.toml` 根依赖别名、显式导出与多层 `公 引…取…` 门面重导出链，离线标准库快照已同步至言序 `1.5.0 LTS` 全部 **28 个标准模块**（含 `位运算`、`整64`、`任务` 与 1.4/1.5 新增成员），本地 CLI 可用时自动读取 `yanxu 标准库 --json`。
+- **深度 LSP 语义编辑与清单增量监听**：自动启动 `yanxu 语言服务`，并将文件监听扩展至 `**/*.yx`、`**/言序.toml` 与 `**/言序.lock`，配合言序 `1.4+/1.5+` 的 `workspace/didChangeWatchedFiles` 实时失效并刷新依赖类型摘要；提供 `YXE/YXD/YXW` 诊断、跨文件定义跳转、悬停类型签名、上下文 `取`/`为` 补全、`workspace/symbol`、引用查找与工作区边界安全重命名。
 - **代码片段与智能配对**：内置变量、控制流、类继承、`引取` / `公引取` 多文件门面片段、中文全角引号与括号自动配对，以及基于拼音首字母的中文标识符补全辅助。
-- **一键工程与测试命令**：保存格式化调用 `yanxu 格`；命令面板一键运行静态检查、独立字节码 VM、执行踪迹、YXB 编译与规格测试面板，并支持打开交互式言序 REPL。
-- **树解释器 / 字节码 VM 双运行时 DAP 调试**：通过 `yanxu 调试服务` 支持断点、继续、单步步过/步入/步出（`stepOut`）、调用栈、作用域变量查看与求值。
+- **一键工程与测试命令**：保存格式化调用 `yanxu 格`（保留注释与优先级感知）；命令面板一键运行静态检查、字节码 VM、执行踪迹、YXB 编译与规格测试面板，并支持打开交互式言序 REPL。
+- **默认字节码 VM DAP 调试**：通过 `yanxu 调试服务` 支持断点、继续、单步步过/步入/步出（`stepOut`）、调用栈、作用域变量查看与求值；`v1.7.0` 默认使用字节码虚拟机（`runtime: "vm"`，保留 `interpreter` 兼容模式），并补齐 `args`、`cwd` 与 `usePackagePermissions` 启动属性。
 
-## 双运行时调试配置示例
+## 调试配置示例
 
-在工作区 `.vscode/launch.json` 中可通过 `runtime` 切换调试后端（省略时默认使用树解释器 `interpreter`）：
+在工作区 `.vscode/launch.json` 中默认使用字节码 VM 运行（`usePackagePermissions` 自动应用 `言序.toml` 声明权限；1.x 兼容场景仍可显式切回 `interpreter`）：
 
 ```json
 {
@@ -25,16 +25,19 @@ description: 安装并使用言序官方 VS Code 扩展 1.6.0，获得上下文�
     {
       "type": "yanxu",
       "request": "launch",
-      "name": "调试当前言序文卷（树解释器）",
+      "name": "调试当前言序文卷",
       "program": "${file}",
-      "runtime": "interpreter"
+      "runtime": "vm",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "usePackagePermissions": true
     },
     {
       "type": "yanxu",
       "request": "launch",
-      "name": "调试当前言序文卷（字节码 VM）",
+      "name": "调试当前言序文卷（树解释器兼容模式）",
       "program": "${file}",
-      "runtime": "vm"
+      "runtime": "interpreter"
     }
   ]
 }
@@ -42,9 +45,10 @@ description: 安装并使用言序官方 VS Code 扩展 1.6.0，获得上下文�
 
 ## 安装与配置
 
-从 [VS Code 扩展正式发行页](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.6.0) 下载 **`yanxu-language-1.6.0.vsix`**，在 VS Code 扩展面板右上角菜单中选择 **「从 VSIX 安装…」** 即可完成安装。
+- **VS Code Marketplace（推荐）**：在扩展市场搜索 `yanxulang.yanxu-language` 或访问 [Marketplace 扩展页](https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language) 直接安装与自动更新；
+- **GitHub Releases 离线安装**：从 [VS Code 扩展 `v1.7.0` 发行页](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.7.0) 下载 **`yanxu-language-1.7.0.vsix`**，在 VS Code 扩展面板右上角菜单中选择 **「从 VSIX 安装…」**。
 
-- **核心版本要求**：面向言序 `1.1.7` 及后续兼容的 `1.x`，推荐搭配 **言序 `1.2.1`**（或包含 M4 LSP/DAP VM 更新的主线构建）以获得全部多文件门面与字节码调试体验。
+- **核心版本要求**：面向言序 `1.1.7` 及后续兼容的 `1.x`，推荐搭配 **言序 `1.5.0 LTS`** 以获得全部 28 模块补全、清单增量监听与字节码 VM 调试体验。
 - **运行时查找**：默认从 `PATH` 查找 `yanxu`，也可通过设置项 `yanxu.executablePath` 指定自定义路径；扩展本身不强制要求安装言包。
 
 扩展问题与功能建议请提交到 [YanXuLang/vscode-extension](https://github.com/YanXuLang/vscode-extension/issues)。

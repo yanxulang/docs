@@ -26,7 +26,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
       <div style={{ display: 'flex', flexDirection: 'column', width: '72%' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, color: '#b33629', fontSize: 24, fontWeight: 700 }}>
           <span style={{ display: 'flex', width: 8, height: 34, background: '#b33629' }} />
-          言序文档 · YANXU 1.2.1
+          言序文档 · YANXU 1.5.0 LTS
         </div>
         <div style={{ display: 'flex', marginTop: 50, fontSize: 60, lineHeight: 1.18, fontWeight: 700, letterSpacing: '-0.032em' }}>
           {page.data.title}
