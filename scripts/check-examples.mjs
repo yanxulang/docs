@@ -17,22 +17,34 @@ function walk(directory) {
 }
 
 if (!fs.existsSync(binary)) throw new Error(`找不到言序核心：${binary}`);
+const versionResult = spawnSync(binary, ['--version'], { encoding: 'utf8' });
+const versionText = `${versionResult.stdout ?? ''}\n${versionResult.stderr ?? ''}`;
+const supportsV2 = /\b(?:[2-9]|\d{2,})\.\d+\.\d+/.test(versionText);
+const v2OnlyFiles = new Set(['content/docs/language/v2-evolution.mdx']);
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'yanxu-doc-examples-'));
 const failures = [];
 let count = 0;
+let skippedV2 = 0;
 
 try {
   for (const file of walk(docsRoot)) {
+    const relativeFile = path.relative(root, file).replace(/\\/g, '/');
+    const isV2OnlyFile = v2OnlyFiles.has(relativeFile);
     const markdown = fs.readFileSync(file, 'utf8');
     let index = 0;
-    for (const match of markdown.matchAll(/^```yanxu[^\n]*\n([\s\S]*?)^```$/gm)) {
-      count += 1;
+    for (const match of markdown.matchAll(/^```yanxu([^\n]*)\n([\s\S]*?)^```$/gm)) {
       index += 1;
+      const fenceMeta = match[1] ?? '';
+      if (!supportsV2 && (isV2OnlyFile || /\bv2\b/i.test(fenceMeta))) {
+        skippedV2 += 1;
+        continue;
+      }
+      count += 1;
       const example = path.join(temporary, `${count}.yx`);
-      fs.writeFileSync(example, match[1]);
+      fs.writeFileSync(example, match[2]);
       const result = spawnSync(binary, ['fmt', example], { encoding: 'utf8' });
       if (result.status !== 0) {
-        failures.push(`${path.relative(root, file)}#${index}\n${(result.stderr || result.stdout).trim()}`);
+        failures.push(`${relativeFile}#${index}\n${(result.stderr || result.stdout).trim()}`);
       }
     }
   }
@@ -46,4 +58,5 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`言序示例检查通过：${count} 个代码块。`);
+const skipNote = skippedV2 > 0 ? `（跳过 ${skippedV2} 个 2.0 专属代码块）` : '';
+console.log(`言序示例检查通过：${count} 个代码块${skipNote}。`);
