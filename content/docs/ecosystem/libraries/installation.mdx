@@ -13,19 +13,20 @@ yanbao 版
 yanbao 诊
 ```
 
-## 从官方只读注册表一键安装（推荐，言包 0.8.0+）
+## 从官方只读注册表一键安装（推荐，言包 1.1.0+）
 
-全部 24 个官方生态库均已上架 `https://get.yanxu.dev/packages/v1` 只读包注册表（支持 ASCII 与中文包名，自动核对 SHA-256 摘要）：
+全部 24 个官方生态库均已上架 `https://get.yanxu.dev/packages/v1` 只读包注册表（支持 ASCII 与中文包名，自动核对 SHA-256 摘要，并可用 `yanbao search` / `yanbao info` 先检索预览）：
 
 ```sh
-# 搭配言序 1.2.1+ 安装最新 1.1.0 多文件面向对象版或对应正式版
-yanbao add yanxu-web --official --version '^1.1'
-yanbao add yanxu-http --official --version '^1.1'
+# 搭配言序 1.5.0 LTS 安装最新正式版
+yanbao add yanxu-web --official --version '^1.2'
+yanbao add yanxu-http --official --version '^1.2'
 yanbao add 言访 --official --version '^1.1'
 yanbao add 言据 --official --version '^1.2'
 yanbao add 言库 --official --version '^1.1'
 yanbao add 言映 --official --version '^1.1'
 yanbao add 言舟 --official --version '^1.1'
+yanbao add 言章 --official --version '^1.1'
 yanbao add 言验 --官方 --版本 '^1.1'
 yanbao add 言试 --official --version '^1.1' --dev
 ```

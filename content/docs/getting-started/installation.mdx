@@ -1,13 +1,13 @@
 ---
 title: 安装
-description: 在 Windows、macOS 或 Linux 上安装并验证言序 1.2.1 与言包 0.8.0。
+description: 在 Windows、macOS 或 Linux 上安装并验证言序 1.5.0 LTS 与言包 1.1.0。
 ---
 
 ## 一键安装
 
 <InstallDeck />
 
-安装器自动匹配当前系统与架构、核验 SHA-256 摘要，并仅写入用户目录。需要离线归档、CycloneDX 1.5 SBOM 或构建证明时，见[六平台下载中心](https://yanxu.dev/download/)。
+安装器自动匹配当前系统与架构、核验 SHA-256 摘要，并同步安装 `yanxu` 与精简独立运行时 `yanxu-runtime`（仅写入用户目录）。需要离线归档、CycloneDX 1.5 SBOM 或构建证明时，见[六平台下载中心](https://yanxu.dev/download/)。
 
 ## 验证安装
 
@@ -19,18 +19,18 @@ yanbao --version
 yanbao doctor
 ```
 
-正常输出应为 **言序 1.2.1** 与 **言包 0.8.0**。言包纯言序实现，直接复用 `PATH` 中的 `yanxu`（常规命令需 `>= 1.1.17`，十二项安全审计需 `>= 1.1.20`，推荐 `1.2.1`），不依赖 Rust。
+正常输出应为 **言序 1.5.0**（LTS）与 **言包 1.1.0**。言包纯言序实现，直接复用 `PATH` 中的 `yanxu`（言包 `1.0+` 要求言序 `>= 1.5.0`），不依赖 Rust。
 
 ## 固定版本
 
 通过环境变量锁定安装版本：
 
 ```sh
-curl -fsSL https://get.yanxu.dev | YANXU_VERSION=1.2.1 sh
-curl -fsSL https://get.yanxu.dev/yanbao | YANBAO_VERSION=0.8.0 sh
+curl -fsSL https://get.yanxu.dev | YANXU_VERSION=1.5.0 sh
+curl -fsSL https://get.yanxu.dev/yanbao | YANBAO_VERSION=1.1.0 sh
 ```
 
-Windows PowerShell 先设置 `$env:YANXU_VERSION = "1.2.1"` 或 `$env:YANBAO_VERSION = "0.8.0"` 再运行对应脚本。`1.1.18` 与 `1.1.19` 无正式 Release，请勿固定。
+Windows PowerShell 先设置 `$env:YANXU_VERSION = "1.5.0"` 或 `$env:YANBAO_VERSION = "1.1.0"` 再运行对应脚本。`1.1.18` 与 `1.1.19` 无正式 Release，请勿固定。
 
 若提示命令不存在，先确认安装目录已加入 `PATH`。需要自定义构建或参与内核开发时，见[从源码构建](/tooling/source-build/)。
 

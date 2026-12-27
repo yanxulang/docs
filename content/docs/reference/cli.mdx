@@ -1,6 +1,6 @@
 ---
-title: 1.2.1 命令工具
-description: 使用静态检查与 JSON 诊断、格式化、测试、YXB、字节码、调试、文档与 LSP。
+title: 1.5.0 命令工具
+description: 使用静态检查与 JSON 诊断、保留注释格式化、测试过滤、精简独立构建、字节码 VM 调试与 LSP。
 ---
 
 ## 检查与格式化
@@ -9,14 +9,15 @@ description: 使用静态检查与 JSON 诊断、格式化、测试、YXB、字�
 yanxu 查 src/主.yx
 yanxu 查 --json src/主.yx
 yanxu 格 src/主.yx
-yanxu 格 --写 src/主.yx
+yanxu 格 --check src
+yanxu 格 --写 src
 ```
 
-`查`（`check`）会运行词法、语法、语义、静态类型与默认 Lint 阶段，但不执行用户代码。1.2.0 起支持 `--json` 输出符合 `diagnostic-report-v1.json` 的机器可读诊断（含 `YXE1xx–7xx` 错误、`YXD0xx` 弃用警告与 `YXW001–YXW005` 默认 Lint 警告），并在磁盘缓存模块类型摘要以加速多模块增量检查（可通过 `YANXU_TYPE_CACHE_DIR` 指定缓存目录或 `YANXU_NO_TYPE_CACHE=1` 禁用）。`格`默认把规范源码写到标准输出，`--写`才替换文件。格式化结果是幂等的，并保留单元素元组`（值，）`末尾用于消歧的逗号。
+`查`（`check`）会运行词法、语法、语义、静态类型与默认 Lint 阶段，但不执行用户代码。支持 `--json` 输出符合 `diagnostic-report-v1.json` 的机器可读诊断（含 `YXE1xx–7xx` 错误、`YXD0xx` 弃用警告与 `YXW001–YXW005` 默认 Lint 警告），并在磁盘缓存模块类型摘要以加速多模块增量检查（可通过 `YANXU_TYPE_CACHE_DIR` 指定缓存目录或 `YANXU_NO_TYPE_CACHE=1` 禁用）。`格`自 1.4.0 起完整保留源码注释、按运算符优先级消除冗余括号，支持目录递归处理与 `--check` 校验模式，`--写`才替换文件；结果幂等并保留单元素元组`（值，）`末尾逗号。
 
-解析器统一限制语句、表达式与类型结构为 32 层。超限源码会在格式化、检查或执行前得到确定的语法错误；请用具名中间值、辅助函数、类或协议拆分结构，不要依赖提高运行时预算绕过。
+解析器固定语句、嵌套块与类型结构为 32 层安全上限，1.5.0 起将扁平左结合二元/逻辑/调用/成员访问链独立放宽至 128 层。超限源码会在格式化、检查或执行前得到确定的语法错误。
 
-## 执行预算
+## 执行预算与运行引擎
 
 源码、VM、包入口和 YXB 运行都可使用全局步数预算：
 
@@ -25,7 +26,7 @@ yanxu --max-steps 250000 src/主.yx
 YANXU_MAX_STEPS=250000 yanxu run build/应用.yxb
 ```
 
-命令行旗标优先于环境变量，未设置时默认为 1,000,000 步。GUI、计时器和原生扩展的每个宿主回调独立计量，多个正常回调不会累计耗尽同一份余额；单个回调中的死循环仍会被终止。
+自 1.4.0 起，`yanxu 行`、`yanxu 包 行`、`yanxu 试`、DAP 调试与 REPL 默认统一使用字节码 VM 执行（1.5 LTS 保留 `--engine interpreter` / `YANXU_ENGINE=interpreter` 兼容逃生口）。步数上限按 `CLI/环境变量 > 清单 [构建].最大步数 > 默认 1,000,000` 优先级生效（清单 `最大步数` 可设为 `0` / `"无限"`）。GUI、计时器和原生扩展的每个宿主回调独立计量。
 
 ## 规格测试
 
@@ -35,13 +36,13 @@ YANXU_MAX_STEPS=250000 yanxu run build/应用.yxb
 ```
 
 ```sh
-yanxu 试 tests/spec --筛 容器 --并发 4 --超时 3000
+yanxu 试 tests/spec --filter 容器 --并发 4 --超时 3000
 yanxu 试 tests/spec --json > 测试报告.json
 ```
 
-每个 `.yx` 文卷是一个独立用例；`# 期：` 或 `// 期：` 按出现顺序声明期望输出。没有期望行时，无错执行即算通过。`# 预败：错误片段`声明预期失败；意外通过、错误类型变化和超时都有独立状态。JSON 报告含稳定 schema、汇总、逐卷状态和耗时。
+每个 `.yx` 文卷是一个独立用例；`# 期：` 或 `// 期：` 按出现顺序声明期望输出。没有期望行时，无错执行即算通过。`# 预败：错误片段`声明预期失败；意外通过、错误类型变化和超时都有独立状态。支持 `--filter` / `--筛` 用例过滤与跳过统计，JSON 报告含稳定 schema、汇总、逐卷状态和耗时。
 
-## VM、调试与文档
+## VM、调试、REPL 与文档
 
 ```sh
 yanxu 字节 examples/VM入门.yx
@@ -53,7 +54,7 @@ yanxu 文 src api/全库.md
 yanxu 基准 10
 ```
 
-`调`适合一次性打印语句踪迹；编辑器通过`yanxu 调试服务`启动 DAP 适配器，可设置源码断点、继续、单步并检查栈与作用域变量。`文`只记录`公`API，读取`///`/`#:`声明注释并生成类型链接、稳定锚点与模块索引；目录输入会汇总多模块。`文 --json`使用模块 API 清单 v2，记录类型所有者、完整限定名、结构化类型引用与公开重导出路径；1.2.1 起，`文` 与 `文 --json` 会透明展开 `公 引「路径」取 …；` 扁平重导出的完整类/协议字段与方法文档。
+`调`适合一次性打印语句踪迹；编辑器通过`yanxu 调试服务`启动 DAP 适配器（默认字节码 VM，支持 `args`、`cwd`、`usePackagePermissions`、`stepOut` 与变量求值）。交互式 REPL 支持行编辑、命令历史持久化、多行续行与 `:help` / `:clear` / `:reset` / `:type` / `:ast` / `:bytecode` 元命令。`文`只记录`公`API，读取`///`/`#:`声明注释并生成类型链接、稳定锚点与模块索引；`文 --json`使用模块 API 清单 v2 并透明展开 `公 引「路径」取 …；` 扁平重导出文档。
 
 ## LSP
 
@@ -61,7 +62,7 @@ yanxu 基准 10
 yanxu 语言服务
 ```
 
-服务使用 LSP stdio framing 和 UTF-16 坐标，实现文档同步、前端/类型诊断、全文格式化、语义补全、定义跳转、引用、重命名、类型/注释悬停与层级文档符号。
+服务使用 LSP stdio framing 和 UTF-16 坐标，实现文档同步、前端/类型诊断、全文格式化、语义补全、多文件门面穿透跳转、引用、工作区边界安全重命名、类型/注释悬停、`workspace/symbol` 及针对 `.yx` / `言序.toml` / `言序.lock` 的 `workspace/didChangeWatchedFiles` 增量刷新。
 
 ## 编译和运行应用
 
@@ -69,20 +70,22 @@ yanxu 语言服务
 yanxu compile . -o build/应用.yxb --release
 yanxu run build/应用.yxb -- --once
 yanxu compile . -o build/应用 --release --standalone
+yanxu compile . -o build/应用 --release --standalone --target aarch64-apple-darwin
 yanxu compile . -o build/应用.app --release --bundle
 yanxu version --json
 ```
 
-YXB 包含可达的项目模块、锁定依赖、资源、权限、应用元数据和当前目标原生制品，不依赖原始源码；`--standalone`封装单文件 VM，`--bundle`生成当前平台桌面应用目录。完整发布流程见[应用构建](/tooling/building-apps/)。`version --json`除格式能力外还报告构建提交 SHA、目标平台、构建模式、ABI v1/v2 与独立 GUI 权限；工程工具应先协商能力，并把该身份写入验收记录。
+YXB 采用紧凑二进制编码与行号 Span 压缩（格式仍为 1，向后兼容），包含可达项目模块、锁定依赖、资源、权限、应用元数据和当前目标原生制品。`--standalone` 自动优先选用同目录精简 `yanxu-runtime`（亦可用 `--runtime` 指定或 `--target` 交叉封装目标二进制），`--bundle`生成当前平台桌面应用目录。完整发布流程见[应用构建](/tooling/building-apps/)。`version --json`除格式能力外还报告构建提交 SHA、目标平台、构建模式、ABI v1/v2 与独立 GUI 权限。
 
 ## 按权限运行包
 
 ```sh
 yanxu 包
 yanxu 包 运行
+yanxu package protocol --stdin
 ```
 
-`包`显示入口、依赖和声明的宿主能力；`包 运行`按清单`[权限]`执行入口。核心命令继续作为运行时兼容入口，创建项目、增删与安装依赖请使用[言包包管理器](/tooling/package-manager/)。直接执行单一文卷保留 0.7 的不受限兼容行为。沙箱和多语言宿主接口见[嵌入与宿主权限](/guides/embedding/)。
+`包`显示入口、依赖和声明的宿主能力；`包 运行`按清单`[权限]`执行入口（1.3.0 起支持正交 CLI 文件权限 `文件 = ["*"]`）。`package protocol --stdin` 为言包等外部工具提供无命令行长度限制的 JSON 协议通道；日常创建项目、检索与管理依赖请使用[言包包管理器](/tooling/package-manager/)。沙箱和多语言宿主接口见[嵌入与宿主权限](/guides/embedding/)。
 
 ## 兼容、迁移与标准库清单
 
@@ -92,4 +95,4 @@ yanxu 迁 --差异 src/主.yx
 yanxu 标准库 --json
 ```
 
-这些命令分别生成跨执行器兼容报告、检查或应用弃用迁移，以及输出标准库权限和 API 审计；格式说明见[兼容、迁移与公共格式](/reference/formats/)。
+这些命令分别生成跨执行器兼容报告、检查或应用弃用迁移，以及输出 28 个标准模块的权限和 API 审计；格式说明见[兼容、迁移与公共格式](/reference/formats/)。
