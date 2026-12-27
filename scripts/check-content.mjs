@@ -106,7 +106,7 @@ const migrationMeta = JSON.parse(read('content/docs/reference/migrations/meta.js
 for (let patch = 6; patch <= 20; patch += 1) {
   assert.ok(migrationMeta.pages.includes(`1.1.${patch}`), `迁移导航缺少 1.1.${patch}`);
 }
-for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.4.0', '1.5.0']) {
+for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.4.0', '1.5.0', '2.0.0-beta.1']) {
   assert.ok(migrationMeta.pages.includes(version), `迁移导航缺少 ${version}`);
 }
 assert.match(read('content/docs/reference/migrations/1.1.20.mdx'), /1\.1\.17 用户应直接升级到 1\.1\.20/);
@@ -116,6 +116,8 @@ assert.match(read('content/docs/reference/migrations/1.3.0.mdx'), /yanxu-runtime
 assert.match(read('content/docs/reference/migrations/1.4.0.mdx'), /循环引用 GC/);
 assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /28 个标准模块/);
 assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /release\/1\.5-lts/);
+assert.match(read('content/docs/reference/migrations/2.0.0-beta.1.mdx'), /yanxu 迁移/);
+assert.match(read('content/docs/language/v2-evolution.mdx'), /YXP-0006/);
 const packageManager = read('content/docs/tooling/package-manager.mdx');
 for (const requirement of [
   '0.7.0', '1.1.0', '言序 1.5.0', 'yanbao search', 'yanbao info', 'yanbao publish --github',
@@ -126,14 +128,14 @@ for (const requirement of [
 ]) {
   assert.ok(packageManager.includes(requirement), `言包文档缺少 ${requirement}`);
 }
-assert.match(read('content/docs/getting-started/editor.mdx'), /v1\.7\.0/);
-assert.match(read('content/docs/tooling/vscode.mdx'), /v1\.7\.0/);
+assert.match(read('content/docs/getting-started/editor.mdx'), /v2\.0\.0/);
+assert.match(read('content/docs/tooling/vscode.mdx'), /v2\.0\.0/);
 assert.match(read('content/docs/ecosystem/web/http.mdx'), /1\.2\.0/);
 assert.match(read('content/docs/ecosystem/web/framework.mdx'), /1\.2\.0/);
 assert.match(read('content/docs/ecosystem/web/framework.mdx'), /TLS 1\.3/);
 assert.match(read('content/docs/ecosystem/libraries/markdown.mdx'), /1\.1\.1/);
 assert.match(read('content/docs/design/roadmap.mdx'), /release\/1\.5-lts/);
-assert.match(read('content/docs/design/roadmap.mdx'), /2\.0\.0-alpha\.\*/);
+assert.match(read('content/docs/design/roadmap.mdx'), /2\.0\.0-beta\.1/);
 const desktopManifest = read('examples/desktop/言序.toml');
 assert.match(desktopManifest, /言序 = ">=1\.1\.9"/);
 assert.match(desktopManifest, /版本 = "1\.0\.0"/);

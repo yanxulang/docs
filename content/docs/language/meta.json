@@ -16,6 +16,8 @@
     "tasks",
     "---系统能力---",
     "binary-data",
-    "sockets"
+    "sockets",
+    "---演进预览---",
+    "v2-evolution"
   ]
 }

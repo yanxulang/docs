@@ -1,18 +1,17 @@
 ---
 title: VS Code 扩展
-description: 安装并使用言序官方 VS Code 扩展 v1.7.0，获得 28 模块补全、清单监听 LSP 与默认字节码 VM 调试。
+description: 安装并使用言序官方 VS Code 扩展 v2.0.0（TypeScript 重构、yanxu LSP 单一事实源与 1.5 LTS / 2.0 语法全面支持）。
 ---
 
-言序官方 VS Code 扩展当前最新正式版为 **[`v1.7.0`](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.7.0)**，已同时上架 [VS Code Marketplace（`yanxulang.yanxu-language`）](https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language) 与 GitHub Releases，完整对齐 **言序 1.5.0 LTS**：
+言序官方 VS Code 扩展当前最新正式版为 **[`v2.0.0`](https://github.com/YanXuLang/vscode-extension/releases/tag/v2.0.0)**，已同步上架 [VS Code Marketplace（`yanxulang.yanxu-language`）](https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language) 与 GitHub Releases，同时 100% 兼容 **言序 `1.5.0 LTS`** 与 **言序 `2.0` 演进系列**：
 
 ## 核心能力
 
-- **上下文精准语法高亮**：完整支持 `.yx` 文卷与 Markdown 中的 `yanxu` / `yx` / `言序` 代码块；精准识别 `[公] 引「路径」取 成员 [为|作 别名]；` 扁平导入语句中的 `取` 与 `为`/`作`，同时保证 `法 取（）`、`定 取` 等普通标识符不被误标为关键字。
-- **28 模块标准库快照与多层门面索引**：解析格式 2 `言序.toml` 根依赖别名、显式导出与多层 `公 引…取…` 门面重导出链，离线标准库快照已同步至言序 `1.5.0 LTS` 全部 **28 个标准模块**（含 `位运算`、`整64`、`任务` 与 1.4/1.5 新增成员），本地 CLI 可用时自动读取 `yanxu 标准库 --json`。
-- **深度 LSP 语义编辑与清单增量监听**：自动启动 `yanxu 语言服务`，并将文件监听扩展至 `**/*.yx`、`**/言序.toml` 与 `**/言序.lock`，配合言序 `1.4+/1.5+` 的 `workspace/didChangeWatchedFiles` 实时失效并刷新依赖类型摘要；提供 `YXE/YXD/YXW` 诊断、跨文件定义跳转、悬停类型签名、上下文 `取`/`为` 补全、`workspace/symbol`、引用查找与工作区边界安全重命名。
-- **代码片段与智能配对**：内置变量、控制流、类继承、`引取` / `公引取` 多文件门面片段、中文全角引号与括号自动配对，以及基于拼音首字母的中文标识符补全辅助。
-- **一键工程与测试命令**：保存格式化调用 `yanxu 格`（保留注释与优先级感知）；命令面板一键运行静态检查、字节码 VM、执行踪迹、YXB 编译与规格测试面板，并支持打开交互式言序 REPL。
-- **默认字节码 VM DAP 调试**：通过 `yanxu 调试服务` 支持断点、继续、单步步过/步入/步出（`stepOut`）、调用栈、作用域变量查看与求值；`v1.7.0` 默认使用字节码虚拟机（`runtime: "vm"`，保留 `interpreter` 兼容模式），并补齐 `args`、`cwd` 与 `usePackagePermissions` 启动属性。
+- **严格 TypeScript 架构与 `yanxu 语言服务` 单一事实源（`v2.0.0`）**：扩展全面迁移至严格 TypeScript（`src/*.ts`），彻底移除客户端 1,200+ 行冗余正则工作区索引器，实时诊断、补全、定义跳转、引用、重命名、大纲、语义高亮与工作区符号统一由本机 `yanxu 语言服务` 提供；客户端仅保留轻量的 LSP 拼音过滤中间件、标准库只读虚拟文卷（`yanxu-stdlib:`）与导入路径跳转。
+- **全面覆盖 1.5 LTS 与 2.0 语法高亮**：完整支持 `.yx` 文卷与 Markdown 中的 `yanxu` / `yx` / `言序` 代码块；精准高亮具名成员导入 `[公] 引「路径」取 …；` 以及 2.0 全部新语法（`枚`、`匹`、`案`、`插「...{expr}...」`、`否则若`、`或若`、`跳出`、`继续`、`终了`、`整`、`浮`、`只读列`、`可遍`、`整除`、位运算与复合赋值）。
+- **28 模块标准库快照与清单增量监听**：监听 `**/*.yx`、`**/言序.toml` 与 `**/言序.lock` 实时刷新依赖类型摘要；离线标准库快照同步全部 **28 个标准模块**，本机 `yanxu` 可用时自动读取 `yanxu 标准库 --json`。
+- **一键迁移与工程命令**：内置 `yanxu.migrateFile`（迁移当前文卷）与 `yanxu.migrateWorkspace`（迁移工作区到 2.0），QuickFix 自动识别 `YXE402` / `YXM*` / `YXD*` 诊断；保存格式化调用 `yanxu 格`，命令面板一键运行静态检查、字节码 VM、YXB 编译与规格测试面板。
+- **默认字节码 VM DAP 调试**：通过 `yanxu 调试服务` 支持断点、继续、单步步过/步入/步出（`stepOut`）、调用栈、作用域变量查看与求值；默认使用字节码虚拟机（`runtime: "vm"`），并支持 `args`、`cwd` 与 `usePackagePermissions` 启动属性。
 
 ## 调试配置示例
 
@@ -31,13 +30,6 @@ description: 安装并使用言序官方 VS Code 扩展 v1.7.0，获得 28 模�
       "cwd": "${workspaceFolder}",
       "args": [],
       "usePackagePermissions": true
-    },
-    {
-      "type": "yanxu",
-      "request": "launch",
-      "name": "调试当前言序文卷（树解释器兼容模式）",
-      "program": "${file}",
-      "runtime": "interpreter"
     }
   ]
 }
@@ -46,9 +38,9 @@ description: 安装并使用言序官方 VS Code 扩展 v1.7.0，获得 28 模�
 ## 安装与配置
 
 - **VS Code Marketplace（推荐）**：在扩展市场搜索 `yanxulang.yanxu-language` 或访问 [Marketplace 扩展页](https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language) 直接安装与自动更新；
-- **GitHub Releases 离线安装**：从 [VS Code 扩展 `v1.7.0` 发行页](https://github.com/YanXuLang/vscode-extension/releases/tag/v1.7.0) 下载 **`yanxu-language-1.7.0.vsix`**，在 VS Code 扩展面板右上角菜单中选择 **「从 VSIX 安装…」**。
+- **GitHub Releases 离线安装**：从 [VS Code 扩展 `v2.0.0` 发行页](https://github.com/YanXuLang/vscode-extension/releases/tag/v2.0.0) 下载 **`yanxu-language-2.0.0.vsix`**，在 VS Code 扩展面板右上角菜单中选择 **「从 VSIX 安装…」**。
 
-- **核心版本要求**：面向言序 `1.1.7` 及后续兼容的 `1.x`，推荐搭配 **言序 `1.5.0 LTS`** 以获得全部 28 模块补全、清单增量监听与字节码 VM 调试体验。
+- **核心版本要求**：推荐搭配 **言序 `1.5.0 LTS`**（生产稳定）或 **言序 `2.0.0-beta.1+`**（2.0 演进预览）。
 - **运行时查找**：默认从 `PATH` 查找 `yanxu`，也可通过设置项 `yanxu.executablePath` 指定自定义路径；扩展本身不强制要求安装言包。
 
 扩展问题与功能建议请提交到 [YanXuLang/vscode-extension](https://github.com/YanXuLang/vscode-extension/issues)。
