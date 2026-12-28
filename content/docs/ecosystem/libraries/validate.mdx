@@ -3,28 +3,28 @@ title: 言验：数据验证
 description: 言验 1.0 的可组合规则、转换、结构化问题及言据、ORM、HTTP 适配边界。
 ---
 
-言验（`yanxu-validate`）`1.0.0` 用中文链式 API 描述不可信输入边界。它可以在一次解析中收集路径化问题，并提供外部验证执行器、言据 Schema、ORM 模型和 HTTP 请求适配器；验证本身不替代授权、事务或传输层限制。
+言验（`yanxu-validate`）`2.0.0` 用中文链式 API 描述不可信输入边界。它可以在一次解析中收集路径化问题，并提供外部验证执行器、言据 Schema、ORM 模型和 HTTP 请求适配器；验证本身不替代授权、事务或传输层限制。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言验` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言验 \
   --git https://github.com/yanxulang/yanxu-validate.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言验 = { git = "https://github.com/yanxulang/yanxu-validate.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言验 = { git = "https://github.com/yanxulang/yanxu-validate.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 应提交生成的 `言序.lock`，固定公开标签解析出的提交和内容校验。
@@ -157,4 +157,4 @@ yanbao add 言验 \
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-validate)
-- [言验 1.0.0 Release](https://github.com/yanxulang/yanxu-validate/releases/tag/v1.0.0)
+- [言验 2.0.0 Release](https://github.com/yanxulang/yanxu-validate/releases/tag/v2.0.0)

@@ -7,9 +7,9 @@ description: 使用 ABI v2 原生 SQLite、安全参数、预编译资源、事�
 
 | 项目 | 1.0 稳定边界 |
 | --- | --- |
-| 当前版本 | `1.0.0` |
-| 最低言序 | `1.1.12` |
-| 稳定依赖 | 言库 `v1.0.0` / `^1.0` |
+| 当前版本 | `2.0.0` |
+| 最低言序 | `2.0.0` |
+| 稳定依赖 | 言库 `v2.0.0` / `^2.0` |
 | 默认 SQLite | bundled SQLite `3.53.2` |
 | CLI 兼容后端 | 系统 SQLite `3.38+` |
 | 原生 ABI | v2 |
@@ -18,14 +18,14 @@ description: 使用 ABI v2 原生 SQLite、安全参数、预编译资源、事�
 ## 安装并固定公开标签
 
 ```sh
-yanbao add sqlite --package 言舟 --version "^1.0"
+yanbao add sqlite --package 言舟 --version "^2.0"
 ```
 
 等价的可复现清单：
 
 ```toml
 [依赖]
-言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v2.0.0", 版 = "^2.0" }
 
 [权限]
 文件 = ["data"]
@@ -248,4 +248,4 @@ ABI v2 原生扩展与宿主进程拥有相同操作系统权限，不是文件�
 - URI 权限规则刻意拒绝部分 SQLite 合法但难以一致授权的 URI 形式。
 - SQLite 不支持所有在线 DDL；复杂改列、外键和检查约束变更应使用经验证的重建表迁移。
 
-错误以 `YANZHOU_`、`YANKU_SQLITE_` 等稳定代码分类。仓库与 1.0.0 Release：[yanxulang/yanxu-sqlite](https://github.com/yanxulang/yanxu-sqlite/releases/tag/v1.0.0)。
+错误以 `YANZHOU_`、`YANKU_SQLITE_` 等稳定代码分类。仓库与 2.0.0 Release：[yanxulang/yanxu-sqlite](https://github.com/yanxulang/yanxu-sqlite/releases/tag/v2.0.0)。

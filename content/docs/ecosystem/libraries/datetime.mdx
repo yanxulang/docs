@@ -3,28 +3,28 @@ title: 言时：日期与时间
 description: 言时 1.0 的不可变日期时间、固定偏移、固定时长、严格解析与可注入时钟。
 ---
 
-言时（`yanxu-datetime`）以不可变值对象表示公历日期、日内时间、固定偏移时区、毫秒精度日期时间和固定时长。稳定版 `1.0.0` 还提供结构化无异常解析、稳定排序、定时器和可注入时钟，适合编写可重复测试的业务时间逻辑。
+言时（`yanxu-datetime`）以不可变值对象表示公历日期、日内时间、固定偏移时区、毫秒精度日期时间和固定时长。稳定版 `2.0.0` 还提供结构化无异常解析、稳定排序、定时器和可注入时钟，适合编写可重复测试的业务时间逻辑。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言时` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言时 \
   --git https://github.com/yanxulang/yanxu-datetime.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言时 = { git = "https://github.com/yanxulang/yanxu-datetime.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言时 = { git = "https://github.com/yanxulang/yanxu-datetime.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 提交生成的 `言序.lock`，不要把临时分支或移动修订用作发布依赖。
@@ -147,4 +147,4 @@ yanbao add 言时 \
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-datetime)
-- [言时 1.0.0 Release](https://github.com/yanxulang/yanxu-datetime/releases/tag/v1.0.0)
+- [言时 2.0.0 Release](https://github.com/yanxulang/yanxu-datetime/releases/tag/v2.0.0)

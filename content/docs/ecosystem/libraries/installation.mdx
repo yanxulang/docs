@@ -5,7 +5,7 @@ description: 使用言包锁定 21 个稳定库的公开标签、审阅依赖图
 
 ## 确认工具链
 
-全部库可在言序 1.1.12 上共同使用；单库最低版本见[库目录](/ecosystem/libraries/)。
+全部库统一对齐言序 2.0.0；单库信息见[库目录](/ecosystem/libraries/)。
 
 ```sh
 yanxu 版本 --json
@@ -13,22 +13,22 @@ yanbao 版
 yanbao 诊
 ```
 
-## 从官方只读注册表一键安装（推荐，言包 1.1.0+）
+## 从官方只读注册表一键安装（推荐，言包 2.0.0+）
 
 全部 24 个官方生态库均已上架 `https://get.yanxu.dev/packages/v1` 只读包注册表（支持 ASCII 与中文包名，自动核对 SHA-256 摘要，并可用 `yanbao search` / `yanbao info` 先检索预览）：
 
 ```sh
-# 搭配言序 1.5.0 LTS 安装最新正式版
-yanbao add yanxu-web --official --version '^1.2'
-yanbao add yanxu-http --official --version '^1.2'
-yanbao add 言访 --official --version '^1.1'
-yanbao add 言据 --official --version '^1.2'
-yanbao add 言库 --official --version '^1.1'
-yanbao add 言映 --official --version '^1.1'
-yanbao add 言舟 --official --version '^1.1'
-yanbao add 言章 --official --version '^1.1'
-yanbao add 言验 --官方 --版本 '^1.1'
-yanbao add 言试 --official --version '^1.1' --dev
+# 搭配言序 2.0.0 安装全部官方包
+yanbao add yanxu-web --official --version '^2.0'
+yanbao add yanxu-http --official --version '^2.0'
+yanbao add 言访 --official --version '^2.0'
+yanbao add 言据 --official --version '^2.0'
+yanbao add 言库 --official --version '^2.0'
+yanbao add 言映 --official --version '^2.0'
+yanbao add 言舟 --official --version '^2.0'
+yanbao add 言章 --official --version '^2.0'
+yanbao add 言验 --官方 --版本 '^2.0'
+yanbao add 言试 --official --version '^2.0' --dev
 ```
 
 ## 通过 GitHub 短名添加依赖
@@ -36,26 +36,26 @@ yanbao add 言试 --official --version '^1.1' --dev
 如需直接从 GitHub 仓库拉取，言包短名默认映射到`yanxulang/yanxu-<短名>`（言据仓库名使用组织/仓库写法）：
 
 ```sh
-yanbao add yanxulang/yanju --package 言据 --version '^1.2'
-yanbao add semver --package 言版 --version '^1.0'
-yanbao add collections --package 言容 --version '^1.1'
-yanbao add datetime --package 言时 --version '^1.1'
-yanbao add validate --package 言验 --version '^1.1'
-yanbao add log --package 言录 --version '^1.1'
-yanbao add retry --package 言韧 --version '^1.0'
-yanbao add cli --package 言令 --version '^1.1'
-yanbao add http --version '^1.1'
-yanbao add request --version '^1.1'
-yanbao add jwt --package 言签 --version '^1.0'
-yanbao add db --package 言库 --version '^1.1'
-yanbao add sqlite --package 言舟 --version '^1.1'
-yanbao add postgres --package 言库象城 --version '^1.1'
-yanbao add mysql --package 言库海豚 --version '^1.1'
-yanbao add orm --package 言映 --version '^1.1'
-yanbao add html --package 言页 --version '^1.0'
-yanbao add markdown --package 言章 --version '^1.1'
-yanbao add web --version '^1.1'
-yanbao add test --package 言试 --version '^1.1' --dev
+yanbao add yanxulang/yanju --package 言据 --version '^2.0'
+yanbao add semver --package 言版 --version '^2.0'
+yanbao add collections --package 言容 --version '^2.0'
+yanbao add datetime --package 言时 --version '^2.0'
+yanbao add validate --package 言验 --version '^2.0'
+yanbao add log --package 言录 --version '^2.0'
+yanbao add retry --package 言韧 --version '^2.0'
+yanbao add cli --package 言令 --version '^2.0'
+yanbao add http --version '^2.0'
+yanbao add request --version '^2.0'
+yanbao add jwt --package 言签 --version '^2.0'
+yanbao add db --package 言库 --version '^2.0'
+yanbao add sqlite --package 言舟 --version '^2.0'
+yanbao add postgres --package 言库象城 --version '^2.0'
+yanbao add mysql --package 言库海豚 --version '^2.0'
+yanbao add orm --package 言映 --version '^2.0'
+yanbao add html --package 言页 --version '^2.0'
+yanbao add markdown --package 言章 --version '^2.0'
+yanbao add web --version '^2.0'
+yanbao add test --package 言试 --version '^2.0' --dev
 ```
 
 每条命令都会更新格式 2 清单并重解完整图。应用通常只添加需要的顶层库，不应一次复制全部命令。
@@ -66,12 +66,12 @@ yanbao add test --package 言试 --version '^1.1' --dev
 
 ```toml
 [依赖]
-言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v1.2.0", 版 = "^1.2" }
-言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v1.0.0", 版 = "^1.0" }
-言映 = { git = "https://github.com/yanxulang/yanxu-orm.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v2.0.0", 版 = "^2.0" }
+言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v2.0.0", 版 = "^2.0" }
+言映 = { git = "https://github.com/yanxulang/yanxu-orm.git", 修订 = "v2.0.0", 版 = "^2.0" }
 
 [开发依赖]
-言试 = { git = "https://github.com/yanxulang/yanxu-test.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言试 = { git = "https://github.com/yanxulang/yanxu-test.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 不要把`main`当成稳定修订。版本范围决定允许升级的兼容线，标签/提交和内容校验由锁文件
@@ -108,7 +108,7 @@ yanbao audit
 
 ## 言窗的发布制品
 
-言窗 Git 标签只保存源码与清单模板；可执行的六目标清单和动态库位于 1.0.0 GitHub
+言窗 Git 标签只保存源码与清单模板；可执行的六目标清单和动态库位于 2.0.0 GitHub
 Release 归档。普通 GUI 模板使用：
 
 ```sh
@@ -121,7 +121,7 @@ yanbao new 我的窗口 --gui
 yanbao new 我的窗口 --gui --gui-path /已验证/yanxu-gui
 ```
 
-详情见[言窗 1.0](/ecosystem/desktop/gui/)。
+详情见[言窗 2.0](/ecosystem/desktop/gui/)。
 
 ## 权限由应用决定
 
@@ -140,7 +140,7 @@ yanbao new 我的窗口 --gui --gui-path /已验证/yanxu-gui
 ## 本地联调
 
 ```sh
-yanbao add datetime --package 言时 --path ../yanxu-datetime --version '^1.0'
+yanbao add datetime --package 言时 --path ../yanxu-datetime --version '^2.0'
 ```
 
 路径依赖只用于本地开发。发布前换回 Git 标签、更新锁、检查不存在`path:`来源，并从全新

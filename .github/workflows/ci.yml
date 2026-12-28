@@ -27,19 +27,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
-      - name: 检出言序 1.5.0
+      - name: 检出言序 2.0.0
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           repository: YanXuLang/yanxu
-          ref: v1.5.0
+          ref: v2.0.0
           path: target/yanxu-core
       - name: 构建言序
-        run: cargo build --manifest-path target/yanxu-core/Cargo.toml --locked --bin yanxu
+        run: cargo build --manifest-path target/yanxu-core/Cargo.toml --release --locked --bin yanxu
       - name: 核对文档与可运行源码
         shell: bash
         run: |
           set -euo pipefail
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu"
           node - <<'NODE'
           const fs = require('node:fs');
           const pairs = [
@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        yanxu: ['1.1.9', '1.5.0']
+        yanxu: ['2.0.0']
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
       - name: 安装原生窗口运行依赖
@@ -81,31 +81,29 @@ jobs:
           repository: YanXuLang/yanxu
           ref: v${{ matrix.yanxu }}
           path: target/yanxu-core
-      - name: 构建言序并锁定言界 1.0
+      - name: 构建言序并锁定言界 2.0
         run: |
-          grep -Fx '言界 = { 包 = "yanxu-ui", git = "https://github.com/yanxulang/yanxu-ui.git", 修订 = "v1.0.0", 版 = "^1.0" }' examples/desktop/言序.toml
-          cargo build --manifest-path target/yanxu-core/Cargo.toml --locked --bin yanxu
-          target/yanxu-core/target/debug/yanxu 包 更新 examples/desktop
+          grep -Fx '言界 = { 包 = "yanxu-ui", git = "https://github.com/yanxulang/yanxu-ui.git", 修订 = "v2.0.0", 版 = "^2.0" }' examples/desktop/言序.toml
+          cargo build --manifest-path target/yanxu-core/Cargo.toml --release --locked --bin yanxu
+          target/yanxu-core/target/release/yanxu 包 更新 examples/desktop
       - name: 核对文档源码、格式与静态类型
         shell: bash
         run: |
           set -euo pipefail
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu"
           awk '/^```yanxu$/{inside=1; next} inside && /^```$/{exit} inside {print}' \
             content/docs/ecosystem/desktop/complete-example.mdx > "$RUNNER_TEMP/完整示例.yx"
           cmp examples/desktop/综合控件展示.yx "$RUNNER_TEMP/完整示例.yx"
           for file in examples/desktop/*.yx; do
             "$core" 格 "$file" > "$RUNNER_TEMP/格式化.yx"
-            if [ "${{ matrix.yanxu }}" = "1.5.0" ]; then
-              cmp "$file" "$RUNNER_TEMP/格式化.yx"
-            fi
+            cmp "$file" "$RUNNER_TEMP/格式化.yx"
             "$core" 查 "$file"
           done
       - name: 构建全部文档示例
         shell: bash
         run: |
           set -euo pipefail
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu"
           mkdir -p "$RUNNER_TEMP/desktop-build"
           for file in examples/desktop/*.yx; do
             name="$(basename "$file" .yx)"
@@ -113,4 +111,4 @@ jobs:
           done
           test "$(find "$RUNNER_TEMP/desktop-build" -type f -name '*.yxb' | wc -l)" -eq 3
       - name: 运行自动关闭真实窗口
-        run: xvfb-run -a target/yanxu-core/target/debug/yanxu 字节 examples/desktop/自动关闭冒烟.yx
+        run: xvfb-run -a target/yanxu-core/target/release/yanxu 字节 examples/desktop/自动关闭冒烟.yx

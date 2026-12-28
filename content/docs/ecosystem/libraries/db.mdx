@@ -7,10 +7,10 @@ description: 使用稳定的配置、驱动、参数化 SQL、结果、事务、
 
 | 项目 | 1.0 稳定边界 |
 | --- | --- |
-| 当前版本 | `1.0.0` |
-| 最低言序 | `1.1.11` |
+| 当前版本 | `2.0.0` |
+| 最低言序 | `2.0.0` |
 | 清单格式 | 2 |
-| 稳定依赖 | 言据 `v1.2.0`、言录 `v1.0.0`、言时 `v1.0.0` |
+| 稳定依赖 | 言据 `v2.0.0`、言录 `v2.0.0`、言时 `v2.0.0` |
 | 运行方式 | 纯言序；树解释器与字节码 VM 均可使用 |
 | 许可 | MIT |
 
@@ -19,14 +19,14 @@ description: 使用稳定的配置、驱动、参数化 SQL、结果、事务、
 使用言包安装兼容的 1.x：
 
 ```sh
-yanbao add db --package 言库 --version "^1.0"
+yanbao add db --package 言库 --version "^2.0"
 ```
 
 需要可复现来源时，在应用清单中同时固定公开附注标签和兼容版本范围：
 
 ```toml
 [依赖]
-言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言库 = { git = "https://github.com/yanxulang/yanxu-db.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 修改清单后应重新生成并提交格式 2 锁文件；发布和 CI 应验证离线锁，不要依赖可变的默认分支。
@@ -236,7 +236,7 @@ SQL 模板和值参数始终分开：
 
 ## 权限与安全责任
 
-言库 1.0.0 自身固定为零权限：
+言库 2.0.0 自身固定为零权限：
 
 ```toml
 [权限]
@@ -260,4 +260,4 @@ UDP绑定 = []
 - 通用层不保证查询抢占、自动重试、厂商迁移、schema 反射或数据库 JSON 与言据文本等价；这些能力必须由具体驱动明确实现并报告。
 - SQLite、PostgreSQL 与 MySQL/MariaDB 的 `RETURNING`、数组、JSON、DDL 事务和取消语义不同，跨库代码必须按能力分支并在目标数据库版本上集成测试。
 
-错误以 `YANKU_` 稳定代码分类。仓库与 1.0.0 Release：[yanxulang/yanxu-db](https://github.com/yanxulang/yanxu-db/releases/tag/v1.0.0)。
+错误以 `YANKU_` 稳定代码分类。仓库与 2.0.0 Release：[yanxulang/yanxu-db](https://github.com/yanxulang/yanxu-db/releases/tag/v2.0.0)。

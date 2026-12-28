@@ -1,23 +1,23 @@
 lock_version = 2
-manifest_checksum = "6c55aec4be9991dabc748e93b85c2b82a8c066bfd9ef5e8809a9ed317d596789"
-target = "aarch64-apple-darwin"
-generator = "1.1.9"
+manifest_checksum = "22db5b6d87ff666258e95c3a0cb907663746e58ada07944fb0adbb2503b98ae2"
+target = "x86_64-unknown-linux-gnu"
+generator = "2.0.0"
 
 [root_dependencies]
-"言界" = "yanxu-ui@1.0.0#44f9b5e8534a-cfb7de23c2dcbb76"
+"言界" = "yanxu-ui@2.0.0#44f9b5e8534a-62cda44170e95a1d"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "yanxu-platform@1.0.0#d95caa6bf952-c0ebb9773aa5a4d9"
+id = "yanxu-platform@2.0.0#d95caa6bf952-66d907116a346661"
 name = "yanxu-platform"
-version = "1.0.0"
+version = "2.0.0"
 source = "git:https://github.com/yanxulang/yanxu-platform.git"
-revision = "9b6bce794a2e23fba04340f762e3d8f49a2724ff"
-checksum = "c0ebb9773aa5a4d9e889213ef085d9f75f5959f7cc5b63aa7c60f4e83f5df0ad"
+revision = "5171c26954dead28471ab9bd06e0ca4bdad5ed3c"
+checksum = "66d907116a3466616023e618efaf38f9b5543f1b9a7c44a91281833b9c90c18b"
 entry = "src/主.yx"
-target = "aarch64-apple-darwin"
-minimum_yanxu = ">=1.1.7, <2.0.0"
+target = "x86_64-unknown-linux-gnu"
+minimum_yanxu = ">=2.0.0"
 
 [package.dependencies]
 
@@ -26,25 +26,25 @@ minimum_yanxu = ">=1.1.7, <2.0.0"
 
 [package.native]
 abi = 2
-target = "aarch64-apple-darwin"
-path = "dist/aarch64-apple-darwin/libyanxu_platform_native.dylib"
-checksum = "4ba2a55db0828178d67c555500844bc2e03856bef79aeddae96bf0d3bfec6fdb"
-size = 6129760
+target = "x86_64-unknown-linux-gnu"
+path = "dist/x86_64-unknown-linux-gnu/libyanxu_platform_native.so"
+checksum = "5a6486c035b79b5140cbea8e528bdaa7439f8155072b01780e67c82b4971c751"
+size = 15304688
 
 [[package]]
-id = "yanxu-ui@1.0.0#44f9b5e8534a-cfb7de23c2dcbb76"
+id = "yanxu-ui@2.0.0#44f9b5e8534a-62cda44170e95a1d"
 name = "yanxu-ui"
-version = "1.0.0"
+version = "2.0.0"
 source = "git:https://github.com/yanxulang/yanxu-ui.git"
-revision = "5818a5aa76790f85480c90b3ce80be73df3f11b9"
-checksum = "cfb7de23c2dcbb76a4eafc265217fcb33ef19d065b36cf12c22c3902ee34eae1"
+revision = "f03edfdc3ca9acb63de07b0ae3393c249cee6f14"
+checksum = "62cda44170e95a1dd37147aee9fbdd68e3292e7562ad2ce5c52178d2d3c85574"
 entry = "src/主.yx"
-target = "aarch64-apple-darwin"
-minimum_yanxu = ">=1.1.9"
+target = "x86_64-unknown-linux-gnu"
+minimum_yanxu = ">=2.0.0"
 
 [package.dependencies]
-"言台" = "yanxu-platform@1.0.0#d95caa6bf952-c0ebb9773aa5a4d9"
-"言据" = "言据@1.1.2#9f376cc5bbdb-224c315783494338"
+"言台" = "yanxu-platform@2.0.0#d95caa6bf952-66d907116a346661"
+"言据" = "言据@2.0.0#9f376cc5bbdb-2c3133c3671e9d78"
 
 [package.exports]
 "几何" = "src/核心/几何.yx"
@@ -57,15 +57,15 @@ minimum_yanxu = ">=1.1.9"
 "默认" = "src/主.yx"
 
 [[package]]
-id = "言据@1.1.2#9f376cc5bbdb-224c315783494338"
+id = "言据@2.0.0#9f376cc5bbdb-2c3133c3671e9d78"
 name = "言据"
-version = "1.1.2"
+version = "2.0.0"
 source = "git:https://github.com/yanxulang/yanju.git"
-revision = "765d9dd623db901a3e71aa4759dbcd77563cb3a9"
-checksum = "224c31578349433870be11aa599edd1072b9651e0d659819f4ab9a971064a5c0"
+revision = "575a538482c7c664a1ca1836b0cd6749c0488ac6"
+checksum = "2c3133c3671e9d7888bef5611bd42bb87555d70b76522b3ce4fd0aeea3892ab6"
 entry = "src/言据.yx"
-target = "aarch64-apple-darwin"
-minimum_yanxu = ">=1.1.6"
+target = "x86_64-unknown-linux-gnu"
+minimum_yanxu = ">=2.0.0"
 
 [package.dependencies]
 

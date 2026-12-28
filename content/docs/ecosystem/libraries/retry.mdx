@@ -3,28 +3,28 @@ title: 言韧：重试与断路器
 description: 言韧 1.0 的确定性退避、可观察执行、停止控制与三态断路器。
 ---
 
-言韧（`yanxu-retry`）`1.0.0` 把重试策略、执行控制和断路状态分开。生产环境可以真实等待，测试或外部调度器可以注入等待器、观察器、停止判定与单调时间源，同时复用相同的尝试次数、退避和断路逻辑。
+言韧（`yanxu-retry`）`2.0.0` 把重试策略、执行控制和断路状态分开。生产环境可以真实等待，测试或外部调度器可以注入等待器、观察器、停止判定与单调时间源，同时复用相同的尝试次数、退避和断路逻辑。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言韧` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言韧 \
   --git https://github.com/yanxulang/yanxu-retry.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言韧 = { git = "https://github.com/yanxulang/yanxu-retry.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言韧 = { git = "https://github.com/yanxulang/yanxu-retry.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 应把生成的 `言序.lock`与应用一同提交。
@@ -148,4 +148,4 @@ min(初始延迟秒 × 倍率^(n - 1), 最大延迟秒)
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-retry)
-- [言韧 1.0.0 Release](https://github.com/yanxulang/yanxu-retry/releases/tag/v1.0.0)
+- [言韧 2.0.0 Release](https://github.com/yanxulang/yanxu-retry/releases/tag/v2.0.0)

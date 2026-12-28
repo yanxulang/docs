@@ -3,15 +3,15 @@ title: 言试：测试工具
 description: 言试 1.0 的有界断言、套件夹具、Mock/Spy、快照及 HTTP、数据库测试适配。
 ---
 
-言试（`yanxu-test`）`1.0.0` 在言序标准`测试`模块之上提供工程化测试能力：有界断言与深比较、数据驱动套件、惰性夹具、Mock/Spy、快照、临时目录、内存 HTTP 传输、数据库回滚事务和仓储 CRUD 契约。它不会替代测试运行器。
+言试（`yanxu-test`）`2.0.0` 在言序标准`测试`模块之上提供工程化测试能力：有界断言与深比较、数据驱动套件、惰性夹具、Mock/Spy、快照、临时目录、内存 HTTP 传输、数据库回滚事务和仓储 CRUD 契约。它不会替代测试运行器。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言试` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.12` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 稳定依赖 | 言时 `1.0`、言据 `1.2`、言访 `1.0`、言库 `1.0` |
 | 构建目标 | 字节码 |
 
@@ -20,8 +20,8 @@ description: 言试 1.0 的有界断言、套件夹具、Mock/Spy、快照及 HT
 ```sh
 yanbao add 言试 \
   --git https://github.com/yanxulang/yanxu-test.git \
-  --rev v1.0.0 \
-  --version '^1.0' \
+  --rev v2.0.0 \
+  --version '^2.0' \
   --dev
 ```
 
@@ -29,10 +29,10 @@ yanbao add 言试 \
 
 ```toml
 [开发依赖]
-言试 = { git = "https://github.com/yanxulang/yanxu-test.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言试 = { git = "https://github.com/yanxulang/yanxu-test.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
-言试自身把四个依赖分别固定在公开标签：言时 `v1.0.0`、言据 `v1.2.0`、言访 `v1.0.0`和言库 `v1.0.0`。测试项目仍应提交自己的 `言序.lock`。
+言试自身把四个依赖分别固定在公开标签：言时 `v2.0.0`、言据 `v2.0.0`、言访 `v2.0.0` 和言库 `v2.0.0`。测试项目仍应提交自己的 `言序.lock`。
 
 ## 核心能力与快速开始
 
@@ -174,4 +174,4 @@ UDP绑定 = []
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-test)
-- [言试 1.0.0 Release](https://github.com/yanxulang/yanxu-test/releases/tag/v1.0.0)
+- [言试 2.0.0 Release](https://github.com/yanxulang/yanxu-test/releases/tag/v2.0.0)

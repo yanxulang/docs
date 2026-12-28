@@ -3,28 +3,28 @@ title: 言容：容器与集合
 description: 言容 1.0 的有界容器、稳定优先队列、LRU 缓存与受限集合算法。
 ---
 
-言容（`yanxu-collections`）是纯言序实现的通用容器与集合算法库。稳定版 `1.0.0` 为容器、批量算法和回调建立了明确的顺序契约、无异常结果与资源预算。
+言容（`yanxu-collections`）是纯言序实现的通用容器与集合算法库。稳定版 `2.0.0` 为容器、批量算法和回调建立了明确的顺序契约、无异常结果与资源预算。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言容` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言容 \
   --git https://github.com/yanxulang/yanxu-collections.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言容 = { git = "https://github.com/yanxulang/yanxu-collections.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言容 = { git = "https://github.com/yanxulang/yanxu-collections.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 提交生成的 `言序.lock`，以固定标签解析出的修订与内容校验。
@@ -150,4 +150,4 @@ yanbao add 言容 \
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-collections)
-- [言容 1.0.0 Release](https://github.com/yanxulang/yanxu-collections/releases/tag/v1.0.0)
+- [言容 2.0.0 Release](https://github.com/yanxulang/yanxu-collections/releases/tag/v2.0.0)

@@ -7,9 +7,9 @@ description: 使用显式模型、参数化查询、关系预加载、脏追踪�
 
 | 项目 | 1.0 稳定边界 |
 | --- | --- |
-| 当前版本 | `1.0.0` |
-| 最低言序 | `1.1.12` |
-| 稳定依赖 | 言据 `v1.2.0`、言库/言验/言令 `v1.0.0` |
+| 当前版本 | `2.0.0` |
+| 最低言序 | `2.0.0` |
+| 稳定依赖 | 言据/言库/言验/言令 `v2.0.0` |
 | 数据库 | SQLite、PostgreSQL、MySQL、MariaDB |
 | 核心实现 | 纯言序、零权限；连接与原生能力来自驱动 |
 | 许可 | MIT |
@@ -19,26 +19,26 @@ description: 使用显式模型、参数化查询、关系预加载、脏追踪�
 先安装 ORM，再显式选择驱动：
 
 ```sh
-yanbao add orm --package 言映 --version "^1.0"
-yanbao add sqlite --package 言舟 --version "^1.0"
+yanbao add orm --package 言映 --version "^2.0"
+yanbao add sqlite --package 言舟 --version "^2.0"
 ```
 
 可复现的 SQLite 应用清单：
 
 ```toml
 [依赖]
-言映 = { git = "https://github.com/yanxulang/yanxu-orm.git", 修订 = "v1.0.0", 版 = "^1.0" }
-言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言映 = { git = "https://github.com/yanxulang/yanxu-orm.git", 修订 = "v2.0.0", 版 = "^2.0" }
+言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 其他稳定驱动：
 
 ```toml
 # PostgreSQL：二选一，不要和下面一项同时作为同一连接使用
-言库象城 = { git = "https://github.com/yanxulang/yanxu-postgres.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言库象城 = { git = "https://github.com/yanxulang/yanxu-postgres.git", 修订 = "v2.0.0", 版 = "^2.0" }
 
 # MySQL / MariaDB
-言库海豚 = { git = "https://github.com/yanxulang/yanxu-mysql.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言库海豚 = { git = "https://github.com/yanxulang/yanxu-mysql.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 更新依赖后重新生成并提交格式 2 锁文件。连接配置、TLS、连接池、取消和驱动原生制品由[言库](/ecosystem/libraries/db/)及所选驱动管理。
@@ -322,4 +322,4 @@ UDP绑定 = []
 - 生命周期钩子同步执行，不能吞掉数据库错误或在事务外制造与主操作不一致的副作用。
 - 原始错误详情含位置和踪迹，只适合受控诊断；对外响应应映射为最小错误，不公开模式名、文件路径或堆栈。
 
-错误以 `YANYING_` 稳定代码分类，底层数据库错误保留言库/驱动分类。仓库与 1.0.0 Release：[yanxulang/yanxu-orm](https://github.com/yanxulang/yanxu-orm/releases/tag/v1.0.0)。
+错误以 `YANYING_` 稳定代码分类，底层数据库错误保留言库/驱动分类。仓库与 2.0.0 Release：[yanxulang/yanxu-orm](https://github.com/yanxulang/yanxu-orm/releases/tag/v2.0.0)。

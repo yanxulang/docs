@@ -1,18 +1,18 @@
 ---
 title: 依赖与锁图
-description: 使用言包 1.1.0 从 get.yanxu.dev 官方只读注册表或 GitHub/路径管理直接依赖，并理解确定、可离线复现的锁图。
+description: 使用言包 2.0.0 从 get.yanxu.dev 官方只读注册表或 GitHub/路径管理直接依赖，并理解确定、可离线复现的锁图。
 ---
 
 常用依赖来源都通过同一条 `yanbao add` 命令进入 `言序.toml` 清单（安装前可用 `yanbao search` 检索、`yanbao info` 审阅版本与权限）：
 
 ```sh
 # 1. 从 get.yanxu.dev 官方只读包注册表直装（24 个官方生态库，推荐）
-yanbao add yanxu-web --official --version '^1.2'
-yanbao add 言验 --官方 --版本 '^1.1'
+yanbao add yanxu-web --official --version '^2.0'
+yanbao add 言验 --官方 --版本 '^2.0'
 
 # 2. 从 GitHub 仓库或本地路径添加依赖
 yanbao add acme/yanxu-tools
-yanbao add 共享工具 --path ../共享工具 --version '^1'
+yanbao add 共享工具 --path ../共享工具 --version '^2'
 yanbao add 测试工具 --dev --path ../测试工具
 
 # 3. 锁定并安装完整依赖图
@@ -20,11 +20,11 @@ yanbao install
 ```
 
 - **官方只读包注册表（推荐）**：传入 `--official` / `--官方`（或 `--registry official`）直接从 `https://get.yanxu.dev/packages/v1` 拉取经过 SHA-256 校验的确定性归档，涵盖全部 24 个官方生态库（可在线浏览 [`get.yanxu.dev/packages/`](https://get.yanxu.dev/packages/)）。使用默认官方注册表时，`言序.toml` 仅需简洁声明版本号即可。
-- **GitHub 与自定义来源**：省略来源选项时，短名 `http` 映射到 `yanxulang/yanxu-http`，第三方 GitHub 包使用 `<组织>/<仓库>`；言序 `1.5.0+` 优先拉取对应 GitHub Release 的 `.yxp` 与 `.yxp.sha256` 校验快路径，无 Release 资产时自动回退 Git clone。自定义 Git URL、本地路径或私有注册表使用显式 `--git`、`--path` 或 `--registry`/`--注册表`。
+- **GitHub 与自定义来源**：省略来源选项时，短名 `http` 映射到 `yanxulang/yanxu-http`，第三方 GitHub 包使用 `<组织>/<仓库>`；言序 `2.0.0` 优先拉取对应 GitHub Release 的 `.yxp` 与 `.yxp.sha256` 校验快路径，无 Release 资产时自动回退 Git clone。自定义 Git URL、本地路径或私有注册表使用显式 `--git`、`--path` 或 `--registry`/`--注册表`。
 
 格式 2 锁文件（`言序.lock`）固定直接和传递包的精确版本、Git 提交、内容校验和、来源、依赖边、入口、导出、最低言序版本、目标平台与原生制品。检查、运行和构建只使用这张锁图，不会在导入时临时重新选版。
 
-1.1.20 起（含 **1.5.0 LTS**）会把路径、Git 与注册表依赖在完整校验后发布为内容寻址、只读的 generation；解释器、VM、检查器、LSP、文档和构建消费解析阶段保存的同一目录能力，不会再按可变来源路径重新打开。Git 缓存使用锁定的 bare 对象库与 40 位精确提交，注册表旧缓存也只在复验后迁入不可变快照。首次升级建议联网运行一次 `yanbao install` 填充新缓存；离线模式不会信任未复验的旧目录。
+言序 `2.0.0` 将路径、Git 与注册表依赖在完整校验后发布为内容寻址、只读的 generation；VM、检查器、LSP、文档和构建消费解析阶段保存的同一目录能力，不会再按可变来源路径重新打开。Git 缓存使用锁定的 bare 对象库与 40 位精确提交，注册表旧缓存也只在复验后迁入不可变快照。首次升级建议联网运行一次 `yanbao install` 填充新缓存；离线模式不会信任未复验的旧目录。
 
 ```sh
 yanbao tree

@@ -3,16 +3,16 @@ title: 言访：HTTP 客户端
 description: 使用言访 1.0 构造有界 HTTP/HTTPS 请求、发送 JSON/言据、重试并注入测试传输。
 ---
 
-言访（`yanxu-request`）1.0.0 是现代 HTTP 客户端与请求构建库。它提供真实 HTTP/HTTPS
+言访（`yanxu-request`）2.0.0 是现代 HTTP 客户端与请求构建库。它提供真实 HTTP/HTTPS
 传输，也允许用 Mock、自定义、录制和严格回放传输替换网络；非 2xx 响应仍是正常响应，
 只有显式调用`确保成功`才会转成状态错误。
 
 ## 安装
 
-最低言序为 1.1.11：
+最低言序为 2.0.0：
 
 ```sh
-yanbao add request --version '^1.0'
+yanbao add request --version '^2.0'
 yanbao install
 ```
 
@@ -20,7 +20,7 @@ yanbao install
 
 ```toml
 [依赖]
-request = { 包 = "言访", git = "https://github.com/yanxulang/yanxu-request.git", 修订 = "v1.0.0", 版 = "^1.0" }
+request = { 包 = "言访", git = "https://github.com/yanxulang/yanxu-request.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 ## 可复用客户端
@@ -93,4 +93,4 @@ Bearer、Cookie 和首部都拒绝控制字符。受控重定向跨协议、主�
 
 错误使用`YANFANG_*`或标准网络`NET_*`代码；程序应读取`言访.错误详情`，不要匹配消息。
 仓库与完整 API：[yanxulang/yanxu-request](https://github.com/yanxulang/yanxu-request)，
-[1.0.0 Release](https://github.com/yanxulang/yanxu-request/releases/tag/v1.0.0)。
+[2.0.0 Release](https://github.com/yanxulang/yanxu-request/releases/tag/v2.0.0)。

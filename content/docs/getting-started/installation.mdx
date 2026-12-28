@@ -1,6 +1,6 @@
 ---
 title: 安装
-description: 在 Windows、macOS 或 Linux 上安装并验证言序 1.5.0 LTS 与言包 1.1.0。
+description: 在 Windows、macOS 或 Linux 上安装并验证言序 2.0.0 与言包 2.0.0。
 ---
 
 ## 一键安装
@@ -19,18 +19,18 @@ yanbao --version
 yanbao doctor
 ```
 
-正常输出应为 **言序 1.5.0**（LTS）与 **言包 1.1.0**。言包纯言序实现，直接复用 `PATH` 中的 `yanxu`（言包 `1.0+` 要求言序 `>= 1.5.0`），不依赖 Rust。
+正常输出应为 **言序 2.0.0** 与 **言包 2.0.0**。言包纯言序实现，直接复用 `PATH` 中的 `yanxu`（言包 `2.0+` 要求言序 `>= 2.0.0`），不依赖 Rust。
 
 ## 固定版本
 
 通过环境变量锁定安装版本：
 
 ```sh
-curl -fsSL https://get.yanxu.dev | YANXU_VERSION=1.5.0 sh
-curl -fsSL https://get.yanxu.dev/yanbao | YANBAO_VERSION=1.1.0 sh
+curl -fsSL https://get.yanxu.dev | YANXU_VERSION=2.0.0 sh
+curl -fsSL https://get.yanxu.dev/yanbao | YANBAO_VERSION=2.0.0 sh
 ```
 
-Windows PowerShell 先设置 `$env:YANXU_VERSION = "1.5.0"` 或 `$env:YANBAO_VERSION = "1.1.0"` 再运行对应脚本。`1.1.18` 与 `1.1.19` 无正式 Release，请勿固定。
+Windows PowerShell 先设置 `$env:YANXU_VERSION = "2.0.0"` 或 `$env:YANBAO_VERSION = "2.0.0"` 再运行对应脚本。`1.1.18` 与 `1.1.19` 无正式 Release，请勿固定。
 
 若提示命令不存在，先确认安装目录已加入 `PATH`。需要自定义构建或参与内核开发时，见[从源码构建](/tooling/source-build/)。
 

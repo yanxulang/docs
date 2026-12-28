@@ -3,28 +3,28 @@ title: 言令：命令行解析
 description: 言令 1.0 的声明式 argv 解析、结果模式 v1、帮助和上下文补全。
 ---
 
-言令（`yanxu-cli`）`1.0.0` 是纯言序的声明式命令行解析库。它处理已经由宿主分词的 argv，支持长短选项、组合短开关、类型转换、位置参数、子命令、帮助和确定性上下文补全，但不会执行 shell 文本或业务操作。
+言令（`yanxu-cli`）`2.0.0` 是纯言序的声明式命令行解析库。它处理已经由宿主分词的 argv，支持长短选项、组合短开关、类型转换、位置参数、子命令、帮助和确定性上下文补全，但不会执行 shell 文本或业务操作。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言令` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言令 \
   --git https://github.com/yanxulang/yanxu-cli.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言令 = { git = "https://github.com/yanxulang/yanxu-cli.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言令 = { git = "https://github.com/yanxulang/yanxu-cli.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 提交生成的 `言序.lock`，固定公开标签对应的修订与内容校验。
@@ -158,4 +158,4 @@ yanbao add 言令 \
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-cli)
-- [言令 1.0.0 Release](https://github.com/yanxulang/yanxu-cli/releases/tag/v1.0.0)
+- [言令 2.0.0 Release](https://github.com/yanxulang/yanxu-cli/releases/tag/v2.0.0)
