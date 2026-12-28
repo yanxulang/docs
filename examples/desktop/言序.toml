@@ -1,18 +1,18 @@
 [包]
 格式 = 2
 名称 = "言序文档图形示例"
-版本 = "1.0.0"
-言序 = ">=1.1.9"
+版本 = "2.0.0"
+言序 = ">=2.0.0"
 入口 = "自动关闭冒烟.yx"
 
 [依赖]
-言界 = { 包 = "yanxu-ui", git = "https://github.com/yanxulang/yanxu-ui.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言界 = { 包 = "yanxu-ui", git = "https://github.com/yanxulang/yanxu-ui.git", 修订 = "v2.0.0", 版 = "^2.0" }
 
 [应用]
 类型 = "图形"
 名称 = "言序文档图形示例"
 标识 = "dev.yanxu.docs-gui-examples"
-版本 = "1.0.0"
+版本 = "2.0.0"
 
 [应用.窗口]
 宽 = 960

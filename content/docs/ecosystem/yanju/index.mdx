@@ -3,7 +3,7 @@ title: 言据 1.2
 description: 使用言序生态的规范数据格式完成受限解析、校验、路径、补丁、流、HTTP 与数据库交换。
 ---
 
-言据（YanJu）1.2.0 是言序生态的配置与数据交换基础，文件扩展名为`.yj`。它使用与 JSON
+言据（YanJu）2.0.0 是言序生态的配置与数据交换基础，文件扩展名为`.yj`。它使用与 JSON
 相同的递归值模型，但以`据`、`列`、`真`、`假`、`空`和全角结构符号表达数据。解析器、
 序列化器、校验和补丁全部由言序实现；JSON 只在显式转换时参与。
 
@@ -11,7 +11,7 @@ description: 使用言序生态的规范数据格式完成受限解析、校验�
 据【
   「项目」：「言据」，
   「格式版本」：1，
-  「库版本」：「1.2.0」，
+  「库版本」：「2.0.0」，
   「稳定」：真，
   「能力」：列【「配置」，「补丁」，「流」，「HTTP」，「数据库」】
 】
@@ -26,11 +26,11 @@ description: 使用言序生态的规范数据格式完成受限解析、校验�
 
 ## 安装稳定标签
 
-最低言序为 1.1.6。格式版本与库版本独立演进：1.2.0 继续读写格式 v1。
+最低言序为 2.0.0。格式版本与库版本独立演进：2.0.0 继续读写格式 v1。
 
 ```toml
 [依赖]
-言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v1.2.0", 版 = "^1.2" }
+言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 ```sh
@@ -89,4 +89,4 @@ SQLite JSON1 是结构化存储策略，不等同于`.yj`文本。
 媒体类型尚未向 IANA 注册。
 
 源码、规范、API 与 Release：[yanxulang/yanju](https://github.com/yanxulang/yanju)，
-[v1.2.0](https://github.com/yanxulang/yanju/releases/tag/v1.2.0)。
+[v2.0.0](https://github.com/yanxulang/yanju/releases/tag/v2.0.0)。

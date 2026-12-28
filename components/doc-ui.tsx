@@ -70,8 +70,8 @@ export function DocHero() {
     <section className="yx-cover not-prose" aria-label="言序文档总览">
       <div className="yx-cover-copy">
         <div className="yx-cover-kicker">
-          <span className="yx-seal-stamp">典 · 1.5.0 LTS</span>
-          <span className="yx-cover-meta">YANXU 1.5.0 LTS / YANBAO 1.1.0</span>
+          <span className="yx-seal-stamp">典 · 2.0.0</span>
+          <span className="yx-cover-meta">YANXU 2.0.0 / YANBAO 2.0.0</span>
         </div>
         <h1>
           写中文，

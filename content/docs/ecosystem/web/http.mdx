@@ -1,23 +1,23 @@
 ---
 title: 言讯：HTTP/1.1 服务端协议
-description: 使用 yanxu-http 1.2.0 安全解析请求、管理持久连接，并构造 Cookie、分块与升级响应。
+description: 使用 yanxu-http 2.0.0 安全解析请求、管理持久连接，并构造 Cookie、分块与升级响应。
 ---
 
-`yanxu-http` **`1.2.0`**（常用别名`http`，本文称“言讯”，1.0 兼容基线 `1.0.0`）是严格 HTTP/1.1 服务端协议库。
-它负责请求解析、响应编码和连接状态，不负责路由、中间件、TLS 监听或应用并发。`1.2.0` 基于言序 `1.5.0 LTS` 的原生 `标准:位运算`、`标准:数学.取模`、`标准:文字.包含` 与 `标准:Base64.编码字节` 重写 RFC 6455 WebSocket 握手 SHA-1/Base64 内核，移除 512 字节手写查表并保持全部 97 个公开符号 100% 向后兼容。
+`yanxu-http` **`2.0.0`**（常用别名`http`，本文称“言讯”）是严格 HTTP/1.1 服务端协议库。
+它负责请求解析、响应编码和连接状态，不负责路由、中间件、TLS 监听或应用并发。`2.0.0` 基于言序 `2.0.0` 的原生 `标准:位运算`、`标准:数学.取模`、`标准:文字.包含` 与 `标准:Base64.编码字节` 重写 RFC 6455 WebSocket 握手 SHA-1/Base64 内核，移除 512 字节手写查表并保持全部 97 个公开符号 100% 向后兼容。
 
 ## 安装
 
-最新正式版 `1.2.0` 要求言序 `>=1.5.0`（1.0 兼容基线 `1.0.0` 最低言序 `1.1.6`）：
+最新正式版 `2.0.0` 要求言序 `>=2.0.0`：
 
 ```sh
-yanbao add yanxu-http --official --version '^1.2'
+yanbao add yanxu-http --official --version '^2.0'
 yanbao install
 ```
 
 ```toml
 [依赖]
-http = { 包 = "yanxu-http", git = "https://github.com/yanxulang/yanxu-http.git", 修订 = "v1.2.0", 版 = "^1.2" }
+http = { 包 = "yanxu-http", git = "https://github.com/yanxulang/yanxu-http.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 ## 离线解析与响应
@@ -98,8 +98,8 @@ http = { 包 = "yanxu-http", git = "https://github.com/yanxulang/yanxu-http.git"
 出站网络、UDP、环境、进程或原生扩展权限。
 
 稳定错误使用`YANXUN_*`代码，可通过`HTTP.错误详情`读取。本库聚焦纯 HTTP/1.1 协议编解码，
-不实现 HTTP/2、HTTP/3、可信代理、并发调度或速率限制（原生 TLS 1.3 监听由言序 `1.5.0` 的 `标准:套接字.TLS监听` 与言枢 `1.2.0` 提供）；Multipart 是有界内存解析器。
+不实现 HTTP/2、HTTP/3、可信代理、并发调度或速率限制（原生 TLS 1.3 监听由言序 `2.0.0` 的 `标准:套接字.TLS监听` 与言枢 `2.0.0` 提供）；Multipart 是有界内存解析器。
 
 仓库与完整协议文档：[yanxulang/yanxu-http](https://github.com/yanxulang/yanxu-http)，
-[1.2.0 Release](https://github.com/yanxulang/yanxu-http/releases/tag/v1.2.0)（1.0 兼容基线：[1.0.0 Release](https://github.com/yanxulang/yanxu-http/releases/tag/v1.0.0)）。需要路由和
+[2.0.0 Release](https://github.com/yanxulang/yanxu-http/releases/tag/v2.0.0)。需要路由和
 中间件时继续阅读[言枢](/ecosystem/web/framework/)。

@@ -7,24 +7,24 @@ description: 连接 PostgreSQL 14–18，使用 TLS、参数化查询、事务�
 
 | 项目 | 1.0 稳定边界 |
 | --- | --- |
-| 当前版本 | `1.0.0` |
-| 最低言序 | `1.1.12` |
+| 当前版本 | `2.0.0` |
+| 最低言序 | `2.0.0` |
 | PostgreSQL | 14、15、16、17、18 |
-| 稳定依赖 | 言库 `v1.0.0` / `^1.0` |
+| 稳定依赖 | 言库 `v2.0.0` / `^2.0` |
 | 原生 ABI | v2 |
 | 运行方式 | 字节码 VM、包运行或 YXB；树解释器不能载入 |
 
 ## 安装并固定公开标签
 
 ```sh
-yanbao add postgres --package 言库象城 --version "^1.0"
+yanbao add postgres --package 言库象城 --version "^2.0"
 ```
 
 生产清单应固定公开附注标签，并把网络授权收紧到实际端点：
 
 ```toml
 [依赖]
-言库象城 = { git = "https://github.com/yanxulang/yanxu-postgres.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言库象城 = { git = "https://github.com/yanxulang/yanxu-postgres.git", 修订 = "v2.0.0", 版 = "^2.0" }
 
 [权限]
 网络 = ["db.example:5432"]
@@ -266,7 +266,7 @@ PostgreSQL 值占位符从 `$1` 开始：
 | Linux glibc 2.17+ | 支持 | 支持 | ELF、ABI、动态依赖与原生消费者 |
 | Windows | 支持 | 支持 | PE、ABI、静态 CRT 与原生消费者 |
 
-目标路径、大小和 SHA-256 以 `v1.0.0` 清单为准。未登记目标必须明确失败，不能加载其他架构或工作目录中的同名库。
+目标路径、大小和 SHA-256 以 `v2.0.0` 清单为准。未登记目标必须明确失败，不能加载其他架构或工作目录中的同名库。
 
 ## 权限、安全边界与明确限制
 
@@ -277,4 +277,4 @@ PostgreSQL 值占位符从 `$1` 开始：
 - TLS、参数化和标识引用不能代替数据库账号最小权限、行级授权、迁移审核、备份和审计。
 - 标准日志不记录参数值、密码、完整地址或 CA 正文；自定义日志器仍必须继续脱敏。
 
-数据库错误归一为 `YANKU_*`，象城边界使用 `POSTGRES_*` / `YANXIANG_*` 稳定代码。仓库与 1.0.0 Release：[yanxulang/yanxu-postgres](https://github.com/yanxulang/yanxu-postgres/releases/tag/v1.0.0)。
+数据库错误归一为 `YANKU_*`，象城边界使用 `POSTGRES_*` / `YANXIANG_*` 稳定代码。仓库与 2.0.0 Release：[yanxulang/yanxu-postgres](https://github.com/yanxulang/yanxu-postgres/releases/tag/v2.0.0)。

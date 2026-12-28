@@ -3,28 +3,28 @@ title: 言签：JWT
 description: 言签 1.0 的固定 HS256、二进制密钥、标准声明策略和本地 kid 轮换。
 ---
 
-言签（`yanxu-jwt`）`1.0.0` 是纯言序的 JSON Web Token 库。它固定使用 HS256，不根据不可信头部选择算法；签名基于标准库 HMAC-SHA-256 与恒时比较，并支持文字或二进制密钥、本地 `kid`密钥集轮换和严格标准声明策略。
+言签（`yanxu-jwt`）`2.0.0` 是纯言序的 JSON Web Token 库。它固定使用 HS256，不根据不可信头部选择算法；签名基于标准库 HMAC-SHA-256 与恒时比较，并支持文字或二进制密钥、本地 `kid`密钥集轮换和严格标准声明策略。
 
 ## 版本与安装
 
 | 项目 | 稳定值 |
 | --- | --- |
 | 包名 | `言签` |
-| 版本 / 公开标签 | `1.0.0` / `v1.0.0` |
-| 最低言序 | `1.1.6` |
+| 版本 / 公开标签 | `2.0.0` / `v2.0.0` |
+| 最低言序 | `2.0.0` |
 | 依赖 | 无 |
 | 构建目标 | 字节码 |
 
 ```sh
 yanbao add 言签 \
   --git https://github.com/yanxulang/yanxu-jwt.git \
-  --rev v1.0.0 \
-  --version '^1.0'
+  --rev v2.0.0 \
+  --version '^2.0'
 ```
 
 ```toml
 [依赖]
-言签 = { git = "https://github.com/yanxulang/yanxu-jwt.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言签 = { git = "https://github.com/yanxulang/yanxu-jwt.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 提交生成的 `言序.lock`。生产密钥不应出现在清单、锁文件、源码或日志中。
@@ -144,4 +144,4 @@ URL Base64 使用无填充规范形式；解码会拒绝 `=`填充、非法字�
 ## 项目链接
 
 - [GitHub 仓库](https://github.com/yanxulang/yanxu-jwt)
-- [言签 1.0.0 Release](https://github.com/yanxulang/yanxu-jwt/releases/tag/v1.0.0)
+- [言签 2.0.0 Release](https://github.com/yanxulang/yanxu-jwt/releases/tag/v2.0.0)

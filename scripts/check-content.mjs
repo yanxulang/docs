@@ -90,13 +90,13 @@ const layout = read('lib/layout.shared.tsx');
 assert.ok(!/图形|GUI|桌面|言窗|言界/i.test(layout), '顶栏不得包含桌面界面入口');
 
 const packageJson = JSON.parse(read('package.json'));
-assert.equal(packageJson.version, '1.5.0');
+assert.equal(packageJson.version, '2.0.0');
 assert.match(read('content/docs/standard-library/index.mdx'), /28 个标准模块/);
 assert.match(read('app/layout.tsx'), /metadataBase:\s*new URL\('https:\/\/docs\.yanxu\.dev\/'\)/);
 
 const docsCi = read('.github/workflows/ci.yml');
-assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v1\.5\.0/, '语言示例 CI 未固定言序 1.5.0');
-assert.match(docsCi, /yanxu: \['1\.1\.9', '1\.5\.0'\]/, '言界示例 CI 未覆盖最低与当前工具链');
+assert.match(docsCi, /name: 入门语言示例[\s\S]*?ref: v2\.0\.0/, '语言示例 CI 未固定言序 2.0.0');
+assert.match(docsCi, /yanxu: \['2\.0\.0'\]/, '言界示例 CI 未固定言序 2.0.0');
 assert.match(docsCi, /ref: v\$\{\{ matrix\.yanxu \}\}/, '言界示例 CI 未按矩阵固定工具链标签');
 assert.match(read('content/docs/language/binary-data.mdx'), /单值硬上限为 16 MiB/);
 assert.match(read('content/docs/reference/project-format.mdx'), /\| 字节码块 \| 2 \| 2 \|/);
@@ -106,7 +106,7 @@ const migrationMeta = JSON.parse(read('content/docs/reference/migrations/meta.js
 for (let patch = 6; patch <= 20; patch += 1) {
   assert.ok(migrationMeta.pages.includes(`1.1.${patch}`), `迁移导航缺少 1.1.${patch}`);
 }
-for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.4.0', '1.5.0', '2.0.0-beta.1']) {
+for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.4.0', '1.5.0', '2.0.0-beta.1', '2.0.0']) {
   assert.ok(migrationMeta.pages.includes(version), `迁移导航缺少 ${version}`);
 }
 assert.match(read('content/docs/reference/migrations/1.1.20.mdx'), /1\.1\.17 用户应直接升级到 1\.1\.20/);
@@ -115,12 +115,11 @@ assert.match(read('content/docs/reference/migrations/1.2.1.mdx'), /引「路径�
 assert.match(read('content/docs/reference/migrations/1.3.0.mdx'), /yanxu-runtime/);
 assert.match(read('content/docs/reference/migrations/1.4.0.mdx'), /循环引用 GC/);
 assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /28 个标准模块/);
-assert.match(read('content/docs/reference/migrations/1.5.0.mdx'), /release\/1\.5-lts/);
-assert.match(read('content/docs/reference/migrations/2.0.0-beta.1.mdx'), /yanxu 迁移/);
+assert.match(read('content/docs/reference/migrations/2.0.0.mdx'), /yanxu 迁移/);
 assert.match(read('content/docs/language/v2-evolution.mdx'), /YXP-0006/);
 const packageManager = read('content/docs/tooling/package-manager.mdx');
 for (const requirement of [
-  '0.7.0', '1.1.0', '言序 1.5.0', 'yanbao search', 'yanbao info', 'yanbao publish --github',
+  '0.7.0', '2.0.0', '言序 2.0.0', 'yanbao search', 'yanbao info', 'yanbao publish --github',
   'community-index.json', 'CLI001..CLI010', 'TXN001..TXN005',
   '--message-format', 'AUDIT_CAPABILITY_MISSING', 'CycloneDX 1.5',
   '--keep-going', '--member', 'WORKSPACE_MEMBER_NOT_FOUND',
@@ -130,30 +129,28 @@ for (const requirement of [
 }
 assert.match(read('content/docs/getting-started/editor.mdx'), /v2\.0\.0/);
 assert.match(read('content/docs/tooling/vscode.mdx'), /v2\.0\.0/);
-assert.match(read('content/docs/ecosystem/web/http.mdx'), /1\.2\.0/);
-assert.match(read('content/docs/ecosystem/web/framework.mdx'), /1\.2\.0/);
+assert.match(read('content/docs/ecosystem/web/http.mdx'), /2\.0\.0/);
+assert.match(read('content/docs/ecosystem/web/framework.mdx'), /2\.0\.0/);
 assert.match(read('content/docs/ecosystem/web/framework.mdx'), /TLS 1\.3/);
-assert.match(read('content/docs/ecosystem/libraries/markdown.mdx'), /1\.1\.1/);
-assert.match(read('content/docs/design/roadmap.mdx'), /release\/1\.5-lts/);
-assert.match(read('content/docs/design/roadmap.mdx'), /2\.0\.0-beta\.1/);
+assert.match(read('content/docs/ecosystem/libraries/markdown.mdx'), /2\.0\.0/);
+assert.match(read('content/docs/design/roadmap.mdx'), /言序 `2\.0\.0` 正式版（GA）/);
 const desktopManifest = read('examples/desktop/言序.toml');
-assert.match(desktopManifest, /言序 = ">=1\.1\.9"/);
-assert.match(desktopManifest, /版本 = "1\.0\.0"/);
-assert.match(desktopManifest, /修订 = "v1\.0\.0"/);
-assert.match(desktopManifest, /版 = "\^1\.0"/);
+assert.match(desktopManifest, /言序 = ">=2\.0\.0"/);
+assert.match(desktopManifest, /版本 = "2\.0\.0"/);
+assert.match(desktopManifest, /修订 = "v2\.0\.0"/);
+assert.match(desktopManifest, /版 = "\^2\.0"/);
 for (const permission of ['图形界面', '原生扩展', '剪贴板', '文件对话框']) {
   assert.match(desktopManifest, new RegExp(`^${permission} = true$`, 'm'), `桌面示例缺少 ${permission} 权限`);
 }
 const desktopLock = read('examples/desktop/言序.lock');
-assert.match(desktopLock, /generator = "1\.1\.9"/);
-assert.match(desktopLock, /target = "aarch64-apple-darwin"/);
-assert.match(desktopLock, /yanxu-ui@1\.0\.0/);
-assert.match(desktopLock, /yanxu-platform@1\.0\.0/);
-assert.match(desktopLock, /minimum_yanxu = ">=1\.1\.9"/);
+assert.match(desktopLock, /generator = "2\.0\.0"/);
+assert.match(desktopLock, /yanxu-ui@2\.0\.0/);
+assert.match(desktopLock, /yanxu-platform@2\.0\.0/);
+assert.match(desktopLock, /minimum_yanxu = ">=2\.0\.0"/);
 assert.match(desktopLock, /\[package\.native\][\s\S]*?abi = 2/);
 const desktopCompatibility = read('content/docs/ecosystem/desktop/compatibility.mdx');
 for (const requirement of [
-  '1.1.9', '1.5.0', '1.2.1', '0.7.0', '1.0.0', '1.1.0', '1.0.2', '1.1.2',
+  '2.0.0', 'yanxu-native-sdk',
   '平台 1.7', '事件 1.3', '无障碍 1.0', '绘制 1.1', '70 个稳定错误码',
 ]) {
   assert.ok(desktopCompatibility.includes(requirement), `桌面兼容矩阵缺少 ${requirement}`);
@@ -162,7 +159,7 @@ const desktopMeta = JSON.parse(read('content/docs/ecosystem/desktop/meta.json'))
 for (const page of [
   'accessibility', 'lifecycle-diagnostics', 'forms', 'overlays-menus', 'data-views', 'animation',
 ]) {
-  assert.ok(desktopMeta.pages.includes(page), `桌面 1.0 导航缺少 ${page}`);
+  assert.ok(desktopMeta.pages.includes(page), `桌面导航缺少 ${page}`);
 }
 assert.equal(
   firstCodeBlock(read('content/docs/ecosystem/desktop/complete-example.mdx'), 'yanxu'),
@@ -173,43 +170,43 @@ const desktopPages = desktopMeta.pages
   .filter((page) => !page.startsWith('---'))
   .map((page) => read(`content/docs/ecosystem/desktop/${page}.mdx`))
   .join('\n');
-assert.doesNotMatch(desktopPages, /yanxu-(?:ui|platform)\/blob\/v0\./, '桌面 1.0 文档仍链接 0.x 上游文档');
-assert.doesNotMatch(desktopPages, /言界 0\.1\.1|言台 0\.1\.0/, '桌面 1.0 文档仍把旧预览版写成当前版本');
+assert.doesNotMatch(desktopPages, /yanxu-(?:ui|platform)\/blob\/v0\./, '桌面文档仍链接 0.x 上游文档');
+assert.doesNotMatch(desktopPages, /言界 0\.1\.1|言台 0\.1\.0/, '桌面文档仍把旧预览版写成当前版本');
 for (const requirement of [
   '30 个声明', '23 个类', '7 个包级函数', '125 个域', '375 个方法',
 ]) {
   assert.ok(read('content/docs/ecosystem/desktop/api-reference.mdx').includes(requirement),
-    `言界 1.0 API 参考缺少 ${requirement}`);
+    `言界 API 参考缺少 ${requirement}`);
 }
 for (const requirement of [
   '平台协议为`1.7`', '事件协议为`1.3`', '无障碍协议为`1.0`', 'YXDR 1.1',
 ]) {
   assert.ok(read('content/docs/ecosystem/desktop/platform-architecture.mdx').includes(requirement),
-    `言台 1.0 架构缺少 ${requirement}`);
+    `言台架构缺少 ${requirement}`);
 }
 
 const stableLibraries = [
-  ['yanju', '1.2.0', '1.1.6', 'content/docs/ecosystem/yanju/index.mdx', '/ecosystem/yanju/'],
-  ['yanxu-semver', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/semver.mdx', '/ecosystem/libraries/semver/'],
-  ['yanxu-collections', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/collections.mdx', '/ecosystem/libraries/collections/'],
-  ['yanxu-datetime', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/datetime.mdx', '/ecosystem/libraries/datetime/'],
-  ['yanxu-validate', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/validate.mdx', '/ecosystem/libraries/validate/'],
-  ['yanxu-log', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/log.mdx', '/ecosystem/libraries/log/'],
-  ['yanxu-retry', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/retry.mdx', '/ecosystem/libraries/retry/'],
-  ['yanxu-cli', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/cli.mdx', '/ecosystem/libraries/cli/'],
-  ['yanxu-http', '1.0.0', '1.1.6', 'content/docs/ecosystem/web/http.mdx', '/ecosystem/web/http/'],
-  ['yanxu-request', '1.0.0', '1.1.11', 'content/docs/ecosystem/web/request.mdx', '/ecosystem/web/request/'],
-  ['yanxu-jwt', '1.0.0', '1.1.6', 'content/docs/ecosystem/libraries/jwt.mdx', '/ecosystem/libraries/jwt/'],
-  ['yanxu-db', '1.0.0', '1.1.11', 'content/docs/ecosystem/libraries/db.mdx', '/ecosystem/libraries/db/'],
-  ['yanxu-sqlite', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/sqlite.mdx', '/ecosystem/libraries/sqlite/'],
-  ['yanxu-postgres', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/postgres.mdx', '/ecosystem/libraries/postgres/'],
-  ['yanxu-mysql', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/mysql.mdx', '/ecosystem/libraries/mysql/'],
-  ['yanxu-orm', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/orm.mdx', '/ecosystem/libraries/orm/'],
-  ['yanxu-html', '1.0.0', '1.1.12', 'content/docs/ecosystem/web/html.mdx', '/ecosystem/web/html/'],
-  ['yanxu-markdown', '1.0.1', '1.1.12', 'content/docs/ecosystem/libraries/markdown.mdx', '/ecosystem/libraries/markdown/'],
-  ['yanxu-web', '1.0.1', '1.1.12', 'content/docs/ecosystem/web/framework.mdx', '/ecosystem/web/framework/'],
-  ['yanxu-test', '1.0.0', '1.1.12', 'content/docs/ecosystem/libraries/test.mdx', '/ecosystem/libraries/test/'],
-  ['yanxu-gui', '1.0.2', '1.1.12', 'content/docs/ecosystem/desktop/gui.mdx', '/ecosystem/desktop/gui/'],
+  ['yanju', '2.0.0', '2.0.0', 'content/docs/ecosystem/yanju/index.mdx', '/ecosystem/yanju/'],
+  ['yanxu-semver', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/semver.mdx', '/ecosystem/libraries/semver/'],
+  ['yanxu-collections', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/collections.mdx', '/ecosystem/libraries/collections/'],
+  ['yanxu-datetime', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/datetime.mdx', '/ecosystem/libraries/datetime/'],
+  ['yanxu-validate', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/validate.mdx', '/ecosystem/libraries/validate/'],
+  ['yanxu-log', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/log.mdx', '/ecosystem/libraries/log/'],
+  ['yanxu-retry', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/retry.mdx', '/ecosystem/libraries/retry/'],
+  ['yanxu-cli', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/cli.mdx', '/ecosystem/libraries/cli/'],
+  ['yanxu-http', '2.0.0', '2.0.0', 'content/docs/ecosystem/web/http.mdx', '/ecosystem/web/http/'],
+  ['yanxu-request', '2.0.0', '2.0.0', 'content/docs/ecosystem/web/request.mdx', '/ecosystem/web/request/'],
+  ['yanxu-jwt', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/jwt.mdx', '/ecosystem/libraries/jwt/'],
+  ['yanxu-db', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/db.mdx', '/ecosystem/libraries/db/'],
+  ['yanxu-sqlite', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/sqlite.mdx', '/ecosystem/libraries/sqlite/'],
+  ['yanxu-postgres', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/postgres.mdx', '/ecosystem/libraries/postgres/'],
+  ['yanxu-mysql', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/mysql.mdx', '/ecosystem/libraries/mysql/'],
+  ['yanxu-orm', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/orm.mdx', '/ecosystem/libraries/orm/'],
+  ['yanxu-html', '2.0.0', '2.0.0', 'content/docs/ecosystem/web/html.mdx', '/ecosystem/web/html/'],
+  ['yanxu-markdown', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/markdown.mdx', '/ecosystem/libraries/markdown/'],
+  ['yanxu-web', '2.0.0', '2.0.0', 'content/docs/ecosystem/web/framework.mdx', '/ecosystem/web/framework/'],
+  ['yanxu-test', '2.0.0', '2.0.0', 'content/docs/ecosystem/libraries/test.mdx', '/ecosystem/libraries/test/'],
+  ['yanxu-gui', '2.0.0', '2.0.0', 'content/docs/ecosystem/desktop/gui.mdx', '/ecosystem/desktop/gui/'],
 ];
 
 const libraryCatalog = read('content/docs/ecosystem/libraries/index.mdx');

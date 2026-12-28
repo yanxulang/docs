@@ -3,21 +3,21 @@ title: 言页：安全 HTML
 description: 使用言页 1.0 的默认转义节点、保守 URL 策略、资源预算和增量渲染生成服务端 HTML。
 ---
 
-言页（`yanxu-html`）1.0.0 是纯言序的安全 HTML 构造与增量渲染库。它用不同节点表示
+言页（`yanxu-html`）2.0.0 是纯言序的安全 HTML 构造与增量渲染库。它用不同节点表示
 普通文字、属性、元素、片段、组件、文档和可信扩展，让自动转义成为默认路径。
 
 ## 安装
 
-最低言序为 1.1.12：
+最低言序为 2.0.0：
 
 ```sh
-yanbao add html --package 言页 --version '^1.0'
+yanbao add html --package 言页 --version '^2.0'
 yanbao install
 ```
 
 ```toml
 [依赖]
-言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v2.0.0", 版 = "^2.0" }
 ```
 
 ## 构造页面
@@ -78,4 +78,4 @@ HTML.扩展（可信写出器）；
 策略不判断主机、重定向、同源和业务授权；流式接口不提供异步背压或取消。
 
 仓库与完整 API：[yanxulang/yanxu-html](https://github.com/yanxulang/yanxu-html)，
-[1.0.0 Release](https://github.com/yanxulang/yanxu-html/releases/tag/v1.0.0)。
+[2.0.0 Release](https://github.com/yanxulang/yanxu-html/releases/tag/v2.0.0)。
